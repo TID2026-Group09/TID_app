@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Typography, Button, IconButton, Chip } from "@mui/material";
+import { Typography, Button } from "@mui/material";
 import AddToDoForm from "./AddToDoForm.jsx";
 import ToDoItem from "./ToDoItem.jsx";
 import SharingComponent from "./ShareComponent.jsx";
@@ -18,7 +18,6 @@ import {
 import { leaveList } from "../services/listMemberService.js";
 import { getCurrentUser } from "../services/authService.js";
 import WarningPopup from "./WarningPopup.jsx";
-import { getChipColor } from "../utils/chipUtils.js";
 
 export default function ToDoList({ list }) {
   const navigate = useNavigate();
@@ -147,7 +146,7 @@ export default function ToDoList({ list }) {
           {completedToDos.filter((elem) => elem.done === true).length === 0 ? (
             <Typography>No tasks have been completed yet.</Typography>
           ) : (
-            <ul className="layout-column">
+            <ul className="layout-column" style={{ opacity: 0.5 }}>
               {completedToDos
                 .filter((elem) => elem.done === true)
                 .map((elem) => (

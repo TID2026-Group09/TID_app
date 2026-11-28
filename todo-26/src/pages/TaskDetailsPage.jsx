@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import {
   fetchToDoById,
   fetchListById,
@@ -31,8 +31,11 @@ import { ArrowBackOutlined } from "@mui/icons-material";
 
 export default function TaskDetailsPage() {
   const navigate = useNavigate();
-
+  const location = useLocation();
   const { listId, todoId } = useParams();
+
+  // Resolve return destination from router state, defaulting to the parent list on direct visits
+  const returnPath = location.state?.from || `/lists/${listId}`;
 
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(null);
@@ -97,9 +100,9 @@ export default function TaskDetailsPage() {
     return (
       <div className="layout-column">
         <Typography color="error">{loadError}</Typography>
-        <Link to={`/lists/${listId}`} className="text-link">
+        <Link to={returnPath} className="text-link">
           <ArrowBackOutlined />
-          Back to list
+          {returnPath === "/" ? "Back to home" : "Back to list"}
         </Link>
       </div>
     );
@@ -125,7 +128,7 @@ export default function TaskDetailsPage() {
         assignee,
         note,
       });
-      navigate(`/lists/${listId}`);
+      navigate(returnPath, { replace: true });
     } catch (err) {
       setSaveError("Could not save the task.");
     }
@@ -134,7 +137,7 @@ export default function TaskDetailsPage() {
   async function handleDelete() {
     try {
       await deleteToDo(todoId);
-      navigate(`/lists/${listId}`);
+      navigate(returnPath);
     } catch (err) {
       setShowWarning(false);
       setSaveError("Could not delete the task.");

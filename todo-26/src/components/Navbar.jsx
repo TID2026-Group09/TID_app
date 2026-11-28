@@ -1,4 +1,4 @@
-import { useNavigate, useLocation, replace } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@mui/material";
 import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
@@ -22,11 +22,17 @@ export default function Navbar({
       return;
     }
 
-    // Go back if browser history exists, otherwise navigate to landing page
+    // Go back to the previous page passed in router state (instead of browser history)
+    if (location.state?.from) {
+      navigate(location.state.from, { replace: true });
+      return;
+    }
+
+    // Otherwise step back in browser history, or fall back to landing page
     if (window.history.length > 1) {
       navigate(-1);
     } else {
-      navigate("/", (replace = true));
+      navigate("/", { replace: true });
     }
   }
 
