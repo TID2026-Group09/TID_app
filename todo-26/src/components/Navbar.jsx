@@ -28,8 +28,8 @@ export default function Navbar({
       return;
     }
 
-    // Otherwise step back in browser history, or fall back to landing page
-    if (window.history.length > 1) {
+    // Otherwise step back within the app, or fall back to landing page on direct visits
+    if (window.history.state?.idx > 0) {
       navigate(-1);
     } else {
       navigate("/", { replace: true });
