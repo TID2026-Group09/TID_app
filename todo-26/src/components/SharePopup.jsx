@@ -9,6 +9,7 @@ import { useNavigate } from "react-router-dom";
 import UserIcon from "./UserIcon.jsx";
 import TextForm from "./TextForm.jsx";
 import WarningPopup from "./WarningPopup.jsx";
+import Popup from "./Popup.jsx";
 import { getCurrentUser } from "../services/authService.js";
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 
@@ -33,13 +34,13 @@ export default function ShareComponent({
   }, []);
 
   // Close the popup when the Escape key is pressed
-  useEffect(() => {
-    const handleKey = (e) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [onClose]);
+  // useEffect(() => {
+  //   const handleKey = (e) => {
+  //     if (e.key === "Escape") onClose();
+  //   };
+  //   window.addEventListener("keydown", handleKey);
+  //   return () => window.removeEventListener("keydown", handleKey);
+  // }, [onClose]);
 
   // Handle sharing of the list
   async function handleShare(username) {
@@ -76,73 +77,45 @@ export default function ShareComponent({
     : 0;
 
   return (
-    <>
-      <div className="popup-overlay" onClick={onClose}>
-        <div
-          className="popup"
-          role="alertdialog"
-          // Accessibility attributes for screen readers
-          aria-modal="true"
-          aria-labelledby="popup-title"
-          aria-describedby="popup-message"
-          // Prevent clicks inside the popup from closing it
-          onClick={(e) => e.stopPropagation()}
-        >
-          <IconButton
-            onClick={onClose}
-            aria-label="Close popup"
-            className="close-popup-button"
-          >
-            <CloseOutlinedIcon />
-          </IconButton>
+  <>
+    <Popup title="List Sharing" onClose={onClose} describedBy="popup-message">
+      <div className="layout-column">
+        <Typography id="popup-message">
+          Manage who has access to this list and share it with other users.
+        </Typography>
 
-          <Typography variant="h2" id="popup-title">
-            List Sharing
-          </Typography>
-
-          <div className="layout-column">
-            <Typography id="popup-message">
-              Manage who has access to this list and share it with other users.
-            </Typography>
-
-            <TextForm
-              onButtonClick={handleShare}
-              buttonText="Share"
-              label={"Username"}
-              placeholder="Enter a username..."
-            />
-            {error && <Typography color="error">{error}</Typography>}
-            <Typography>Owner:</Typography>
-            <UserIcon user={{ username: list.get("owner").get("username") }} />
-            <Typography>Currently shared with:</Typography>
-            {members.length === 0 ? (
-              <Typography>
-                The list has not been shared with anyone yet.
-              </Typography>
-            ) : (
-              <ul className="layout-column">
-                {members.map((member) => (
-                  <li
-                    className="layout-row layout-between"
-                    key={member.memberId}
-                  >
-                    <UserIcon user={member} />
-                    <Button
-                      variant="outlined"
-                      color="danger"
-                      size="small"
-                      onClick={() => setMemberToRemove(member)}
-                      aria-label={`Remove ${member.username} from list`}
-                    >
-                      Remove
-                    </Button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
+        <TextForm
+          onButtonClick={handleShare}
+          buttonText="Share"
+          label={"Username"}
+          placeholder="Enter a username..."
+        />
+        {error && <Typography color="error">{error}</Typography>}
+        <Typography>Owner:</Typography>
+        <UserIcon user={{ username: list.get("owner").get("username") }} />
+        <Typography>Currently shared with:</Typography>
+        {members.length === 0 ? (
+          <Typography>The list has not been shared with anyone yet.</Typography>
+        ) : (
+          <ul className="layout-column">
+            {members.map((member) => (
+              <li className="layout-row layout-between" key={member.memberId}>
+                <UserIcon user={member} />
+                <Button
+                  variant="outlined"
+                  color="danger"
+                  size="small"
+                  onClick={() => setMemberToRemove(member)}
+                  aria-label={`Remove ${member.username} from list`}
+                >
+                  Remove
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
+    </Popup>
 
       {/* One warning popup, for the member that was clicked */}
       {memberToRemove && (

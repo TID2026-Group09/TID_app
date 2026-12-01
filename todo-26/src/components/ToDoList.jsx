@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Typography, Button } from "@mui/material";
 import AddToDoForm from "./AddToDoForm.jsx";
 import ToDoItem from "./ToDoItem.jsx";
-import SharingComponent from "./ShareComponent.jsx";
+import SharingComponent from "./SharePopup.jsx";
 import {
   fetchToDos,
   createToDo,

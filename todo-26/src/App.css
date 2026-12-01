@@ -143,18 +143,10 @@ ul {
   padding: calc(var(--mui-spacing) * 6);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   max-width: 400px;
-  width: 92%;
 }
 
-.popup-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: calc(var(--mui-spacing) * 4);
+.popup h2 {
+  padding-right: calc(var(--mui-spacing) * 5);
 }
 
 .popup .close-popup-button {
