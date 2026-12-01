@@ -14,8 +14,11 @@ export async function signUp(username, password) {
   return user;
 }
 
-export function logIn(username, password) {
-  return Parse.User.logIn(username, password);
+export async function logIn(username, password) {
+  if (!username.trim()) throw new Error("Username is required.");
+  if (!password) throw new Error("Password is required.");
+
+  return await Parse.User.logIn(username, password);
 }
 
 export function logOut() {
