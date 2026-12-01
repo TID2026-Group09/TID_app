@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 import WarningPopup from "./WarningPopup";
 import { Typography, IconButton, Chip } from "@mui/material";
 import UserIcon from "./UserIcon";
 import { isOverdue, formatDate } from "../services/dateService";
-import { getChipColor } from "../utils/chipUtils";
+import { getChipColor, shouldShowChip } from "../utils/chipUtils";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
@@ -13,17 +13,20 @@ export default function ToDoItem({ ToDoElem, onToggle, onRemove }) {
   const [showWarning, setShowWarning] = useState(false);
   const navigate = useNavigate();
   const { listId } = useParams();
+  const { pathname } = useLocation();
 
   function openDetails() {
-    navigate(`/lists/${listId}/${ToDoElem.id}`);
+    // Replace history so TaskDetailsPage is excluded from Back navigation,
+    // and pass the origin route so Save, Delete, and Navbar Back know where to return
+    navigate(`/lists/${listId}/${ToDoElem.id}`, {
+      replace: true,
+      state: { from: pathname },
+    });
   }
 
   return (
     <li>
-      <div
-        className="layout-row"
-        style={{ opacity: ToDoElem.done ? 0.5 : 1, flex: 1 }}
-      >
+      <div className="layout-row">
         <IconButton
           onClick={() => onToggle(ToDoElem.id)}
           aria-label={
@@ -60,25 +63,42 @@ export default function ToDoItem({ ToDoElem, onToggle, onRemove }) {
         </IconButton>
       </div>
 
-      <div className="layout-row-wrap" onClick={openDetails}>
-        <Chip
-          label={formatDate(ToDoElem)}
-          color={
-            isOverdue(ToDoElem.dueDate, ToDoElem.dueTime) ? "high" : "neutral"
-          }
-        />
-        <Chip
-          label={ToDoElem.priority}
-          color={getChipColor(ToDoElem.priority)}
-        />
-        <Chip
-          label={ToDoElem.difficulty}
-          color={getChipColor(ToDoElem.difficulty)}
-        />
-        <Chip
-          label={<UserIcon username={ToDoElem.assignee} />}
-          color="neutral"
-        />
+      <div
+        className="layout-row-wrap layout-row-wrap--indented"
+        onClick={openDetails}
+      >
+        {shouldShowChip(formatDate(ToDoElem)) && (
+          <Chip
+            label={formatDate(ToDoElem)}
+            // Red for overdue, incomplete tasks; neutral otherwise
+            color={
+              !ToDoElem.done && isOverdue(ToDoElem.dueDate, ToDoElem.dueTime)
+                ? "high"
+                : "neutral"
+            }
+          />
+        )}
+
+        {shouldShowChip(ToDoElem.priority) && (
+          <Chip
+            label={ToDoElem.priority}
+            color={getChipColor(ToDoElem.priority)}
+          />
+        )}
+
+        {shouldShowChip(ToDoElem.difficulty) && (
+          <Chip
+            label={ToDoElem.difficulty}
+            color={getChipColor(ToDoElem.difficulty)}
+          />
+        )}
+
+        {shouldShowChip(ToDoElem.assignee) && (
+          <Chip
+            label={<UserIcon username={ToDoElem.assignee} />}
+            color="neutral"
+          />
+        )}
       </div>
 
       {/* Show warning popup when delete button is clicked */}

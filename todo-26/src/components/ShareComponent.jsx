@@ -132,9 +132,9 @@ export default function ShareComponent({
                       color="danger"
                       size="small"
                       onClick={() => setMemberToRemove(member)}
-                      aria-label={`Unshare list with ${member.username}`}
+                      aria-label={`Remove ${member.username} from list`}
                     >
-                      Unshare
+                      Remove
                     </Button>
                   </li>
                 ))}

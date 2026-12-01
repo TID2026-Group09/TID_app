@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import WarningPopup from "./WarningPopup";
 import { Typography, IconButton, Chip } from "@mui/material";
 import { isOverdue, formatDate } from "../services/dateService";
@@ -15,9 +15,15 @@ export default function SimpleToDoItem({
 }) {
   const [showWarning, setShowWarning] = useState(false);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   function openDetails() {
-    navigate(`/lists/${listId}/${ToDoElem.id}`);
+    // Replace history so TaskDetailsPage is excluded from Back navigation,
+    // and pass the origin route so Save, Delete, and Navbar Back know where to return
+    navigate(`/lists/${listId}/${ToDoElem.id}`, {
+      replace: true,
+      state: { from: pathname },
+    });
   }
 
   return (

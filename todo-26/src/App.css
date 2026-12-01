@@ -50,6 +50,11 @@
   align-items: center;
 }
 
+/* Indented variant of the horizontal wrapping layout */
+.layout-row-wrap--indented {
+  padding-left: calc(var(--mui-spacing) * 12);
+}
+
 /* Vertical layout with consistent spacing between children */
 .layout-column {
   display: flex;
