@@ -63,17 +63,21 @@ export default function SimpleToDoItem({
         >
           <DeleteOutlinedIcon />
         </IconButton>
-        {ToDoElem.dueDate && (
+      </div>
+
+      {ToDoElem.dueDate && (
+        <div
+          className="layout-row-wrap layout-row-wrap--indented"
+          onClick={openDetails}
+        >
           <Chip
             label={formatDate(ToDoElem)}
             color={
               isOverdue(ToDoElem.dueDate, ToDoElem.dueTime) ? "high" : "neutral"
             }
           />
-        )}
-      </div>
-
-      <div className="layout-row-wrap" onClick={openDetails}></div>
+        </div>
+      )}
 
       {/* Show warning popup when delete button is clicked */}
       {showWarning && (

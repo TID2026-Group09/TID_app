@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Typography, Button } from "@mui/material";
 import AddToDoForm from "./AddToDoForm.jsx";
 import ToDoItem from "./ToDoItem.jsx";
-import SharingComponent from "./ShareComponent.jsx";
+import SharingComponent from "./SharePopup.jsx";
 import {
   fetchToDos,
   createToDo,
@@ -25,6 +25,8 @@ export default function ToDoList({ list }) {
   const [showSharing, setShowSharing] = useState(false);
   const [leavePopup, setLeavePopup] = useState(false);
   const [deleteListPopup, setDeleteListPopup] = useState(false);
+  const isOwner =
+    list.get("owner").get("username") === getCurrentUser().get("username");
 
   const completedToDos = sortDoneDateDescending(
     toDoList.filter((elem) => elem.done),
@@ -86,29 +88,23 @@ export default function ToDoList({ list }) {
       <Typography variant="h1">{list.get("listName")}</Typography>
       <div className="layout-column">
         <div className="layout-row-wrap layout-equal-children">
-          <Button
-            variant="soft"
-            color="danger"
-            onClick={() => setLeavePopup(true)}
-            disabled={
-              list.get("owner").get("username") ===
-              getCurrentUser().get("username")
-            }
-          >
-            Leave List
-          </Button>
-
-          <Button
-            variant="soft"
-            color="danger"
-            onClick={() => setDeleteListPopup(true)}
-            disabled={
-              list.get("owner").get("username") !==
-              getCurrentUser().get("username")
-            }
-          >
-            Delete List
-          </Button>
+          {isOwner ? (
+            <Button
+              variant="soft"
+              color="danger"
+              onClick={() => setDeleteListPopup(true)}
+            >
+              Delete List
+            </Button>
+          ) : (
+            <Button
+              variant="soft"
+              color="danger"
+              onClick={() => setLeavePopup(true)}
+            >
+              Leave List
+            </Button>
+          )}
 
           <Button variant="outlined" onClick={() => setShowSharing(true)}>
             Share List

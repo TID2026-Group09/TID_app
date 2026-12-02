@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { TextField, Button } from "@mui/material";
+import { TextField, Button, Tooltip } from "@mui/material";
 
 export default function TextForm({
   onButtonClick,
   buttonText,
   label,
   placeholder,
+  tooltipText = "Enter a value first",
 }) {
   const [inputValue, setInputValue] = useState("");
+  const isEmpty = inputValue.trim().length === 0;
 
   // Handle submit manually
   function handleSubmit(e) {
@@ -26,13 +28,13 @@ export default function TextForm({
         onChange={(e) => setInputValue(e.target.value)}
       />
 
-      <Button
-        type="submit"
-        variant="contained"
-        disabled={inputValue.trim().length === 0}
-      >
-        {buttonText}
-      </Button>
+      <Tooltip title={isEmpty ? tooltipText : ""}>
+        <div>
+          <Button type="submit" variant="contained" disabled={isEmpty}>
+            {buttonText}
+          </Button>
+        </div>
+      </Tooltip>
     </form>
   );
 }
