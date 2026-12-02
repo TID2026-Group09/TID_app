@@ -32,6 +32,7 @@ export default function LandingPage() {
           buttonText="Create List"
           label={"List Name"}
           placeholder="Enter a list name..."
+          tooltipText="Enter a list name first"
         />
 
         {lists.length === 0 ? (

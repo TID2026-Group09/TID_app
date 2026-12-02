@@ -11,7 +11,6 @@ import TextForm from "./TextForm.jsx";
 import WarningPopup from "./WarningPopup.jsx";
 import Popup from "./Popup.jsx";
 import { getCurrentUser } from "../services/authService.js";
-import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 
 export default function ShareComponent({
   list,
@@ -32,15 +31,6 @@ export default function ShareComponent({
   useEffect(() => {
     fetchMembers();
   }, []);
-
-  // Close the popup when the Escape key is pressed
-  // useEffect(() => {
-  //   const handleKey = (e) => {
-  //     if (e.key === "Escape") onClose();
-  //   };
-  //   window.addEventListener("keydown", handleKey);
-  //   return () => window.removeEventListener("keydown", handleKey);
-  // }, [onClose]);
 
   // Handle sharing of the list
   async function handleShare(username) {
@@ -89,6 +79,7 @@ export default function ShareComponent({
           buttonText="Share"
           label={"Username"}
           placeholder="Enter a username..."
+          tooltipText="Enter the username of the user you want to share this list with"
         />
         {error && <Typography color="error">{error}</Typography>}
         <Typography>Owner:</Typography>

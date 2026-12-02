@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { createToDo, createDummyListWithId } from "../services/toDoService";
 import { useNavigate, useParams } from "react-router-dom";
-import { TextField, Button } from "@mui/material";
+import { TextField, Button, Tooltip } from "@mui/material";
 
 export default function AddToDoForm({ onAdd }) {
   const navigate = useNavigate();
   const { listId } = useParams();
   const [inputValue, setInputValue] = useState("");
+  const isEmpty = inputValue.trim().length === 0;
 
   // Handle submit manually
   function handleSubmit(e) {
@@ -33,23 +34,21 @@ export default function AddToDoForm({ onAdd }) {
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
         />
-        <div className="layout-row-wrap layout-equal-children">
-          <Button
-            type="submit"
-            variant="contained"
-            disabled={inputValue.trim().length === 0}
-          >
-            Quick Add
-          </Button>
-          <Button
-            type="button"
-            onClick={onDetailedAdd}
-            variant="outlined"
-            disabled={inputValue.trim().length === 0}
-          >
-            Detailed Add
-          </Button>
-        </div>
+        <Tooltip title={isEmpty ? "Enter a task name first" : ""}>
+          <div className="layout-row-wrap layout-equal-children">
+            <Button type="submit" variant="contained" disabled={isEmpty}>
+              Quick Add
+            </Button>
+            <Button
+              type="button"
+              onClick={onDetailedAdd}
+              variant="outlined"
+              disabled={isEmpty}
+            >
+              Detailed Add
+            </Button>
+          </div>
+        </Tooltip>
       </div>
     </form>
   );
