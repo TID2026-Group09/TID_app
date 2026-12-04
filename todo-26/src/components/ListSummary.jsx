@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Typography } from "@mui/material";
-import SimpleToDoItem from "./LandingPageItem.jsx";
+import LandingPageItem from "./LandingPageItem.jsx";
 import {
   fetchToDos,
   setToDoDone,
@@ -82,7 +82,7 @@ export default function ToDoList({ list }) {
         ) : (
           <ul className="layout-column">
             {visibleTasks.map((task) => (
-              <SimpleToDoItem
+              <LandingPageItem
                 key={task.id}
                 ToDoElem={task}
                 onToggle={handleToggle}

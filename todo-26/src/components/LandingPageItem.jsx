@@ -9,7 +9,7 @@ import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import StickyNote2OutlinedIcon from '@mui/icons-material/StickyNote2Outlined';
 import UserIcon from "./UserIcon";
 
-export default function SimpleToDoItem({
+export default function LandingPageItem({
   ToDoElem,
   onToggle,
   onRemove,
