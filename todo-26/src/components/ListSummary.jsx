@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Typography } from "@mui/material";
-import SimpleToDoItem from "./SimpleToDoItem.jsx";
+import LandingPageItem from "./LandingPageItem.jsx";
 import {
   fetchToDos,
   setToDoDone,
@@ -41,8 +41,8 @@ export default function ToDoList({ list }) {
       setToDoList(await fetchToDos(list));
     }
     load();
-    const interval = setInterval(load, 5000);
-    return () => clearInterval(interval);
+    //const interval = setInterval(load, 5000);
+    //return () => clearInterval(interval);
   }, []);
 
   // Used when checking or unchecking tasks (also updates the doneDate)
@@ -82,7 +82,7 @@ export default function ToDoList({ list }) {
         ) : (
           <ul className="layout-column">
             {visibleTasks.map((task) => (
-              <SimpleToDoItem
+              <LandingPageItem
                 key={task.id}
                 ToDoElem={task}
                 onToggle={handleToggle}

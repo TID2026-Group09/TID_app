@@ -8,6 +8,7 @@ import {
   createDummyListWithId,
 } from "../services/toDoService.js";
 import { getListMembers } from "../services/listMemberService.js";
+import { isOverdue } from "../services/dateService.js";
 import WarningPopup from "../components/WarningPopup.jsx";
 import { TextField, Typography, Button, MenuItem, Chip } from "@mui/material";
 import dayjs from "dayjs";
@@ -119,7 +120,7 @@ export default function TaskDetailsPage() {
       setSaveError("The task name cannot be empty.");
       return;
     }
-    if (dueDate !== originalDueDate && isPast(dueDate)) {
+    if (dueDate !== originalDueDate && isOverdue(dueDate, dueTime)) {
       setSaveError("The due date cannot be in the past.");
       return;
     }
@@ -149,20 +150,7 @@ export default function TaskDetailsPage() {
     }
   }
 
-  // The below pad and todayString can be simplified using dayjs
-
-  // const pad = (n) => String(n).padStart(2, "0");
-
-  // // Today as "YYYY-MM-DD" in local time. These strings compare correctly with < and >.
-  // function todayString() {
-  //   const d = new Date();
-  //   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  // }
-
-  // Can replace pad and todayString above
   const todayString = () => dayjs().format("YYYY-MM-DD");
-
-  const isPast = (date) => date !== "" && date < todayString();
 
   return (
     <div>
