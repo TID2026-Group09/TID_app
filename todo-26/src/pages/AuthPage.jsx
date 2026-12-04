@@ -3,6 +3,7 @@ import { signUp, logIn } from "../services/authService";
 import { Typography } from "@mui/material";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
+import CheckBoxIcon from "@mui/icons-material/CheckBox";
 
 export default function AuthPage({ onAuthenticated }) {
   const [username, setUsername] = useState("");
@@ -31,7 +32,10 @@ export default function AuthPage({ onAuthenticated }) {
 
   return (
     <div className="login-page">
-      <Typography variant="h1">Welcome</Typography>
+      <Typography variant="h1" className="login-heading">
+        <CheckBoxIcon className="login-heading-icon" />
+        ToDoRo
+      </Typography>
       <form onSubmit={handleLogIn}>
         <div className="layout-column">
           {error && <Typography color="error">{error}</Typography>}

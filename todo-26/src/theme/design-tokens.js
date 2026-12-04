@@ -28,14 +28,14 @@ const primary = {
 };
 
 const secondary = {
-  light: "#FFF4D6",
+  light: "#FAF6ED",
   main: "#F4B942",
   dark: "#805500",
   contrastText: text.primary,
 };
 
 const danger = {
-  light: "#F7E9E8",
+  light: "#FDF2F1",
   main: "#B42318",
   dark: "#801B12",
   contrastText: "#FFFFFF",
@@ -79,8 +79,8 @@ export const palette = {
   },
 
   chip: {
-    neutral: { text: "#145B85", background: "#E7EFF3" },
-    low: { text: "#176B45", background: "#E8F0EC" },
+    neutral: { text: "#145B85", background: "#F2F7FA" },
+    low: { text: "#176B45", background: "#F1F7F3" },
     medium: { text: secondary.dark, background: secondary.light },
     high: { text: danger.main, background: danger.light },
   },
@@ -91,7 +91,6 @@ export const typography = {
 
   allVariants: {
     lineHeight: 1.5,
-    letterSpacing: "0.16px",
   },
 
   h1: {
@@ -113,14 +112,12 @@ export const typography = {
   // Button variants
   button: {
     fontSize: 16,
-    fontWeight: 500,
     fontVariant: "small-caps",
     letterSpacing: "0.46px",
     textTransform: "none", // Remove MUI's default all-caps; keep capitalization as typed
   },
   buttonSmall: {
     fontSize: 16,
-    fontWeight: 500,
     fontVariant: "small-caps",
     letterSpacing: "0.46px",
     textTransform: "none", // Remove MUI's default all-caps; keep capitalization as typed
@@ -128,11 +125,6 @@ export const typography = {
 
   // Custom variants
   chip: {
-    fontSize: 16,
-  },
-
-  label: {
-    fontSize: 16,
-    color: text.label,
+    fontSize: 14,
   },
 };

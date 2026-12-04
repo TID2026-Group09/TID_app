@@ -7,7 +7,7 @@
   box-sizing: border-box;
 }
 
-/***** APP AND PAGE LAYOUTS *****/
+/***** APP LAYOUT *****/
 
 /* Overall app content */
 .app-content {
@@ -17,9 +17,22 @@
   padding: calc(var(--mui-spacing) * 4);
 }
 
+/***** LOGIN PAGE LAYOUT *****/
 .login-page {
   max-width: 400px;
   margin-inline: auto;
+  padding-top: 20dvh;
+}
+
+.login-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--mui-spacing) * 2);
+}
+
+.login-heading .login-heading-icon {
+  font-size: 1em;
 }
 
 /***** REUSABLE SURFACES AND LAYOUTS *****/
@@ -117,7 +130,7 @@ ul {
   background-color: var(--mui-palette-primary-main);
   padding: calc(var(--mui-spacing) * 2);
   color: var(--mui-palette-primary-contrastText);
-  min-height: 56px;
+  height: 56px;
 }
 
 .navbar h2 {

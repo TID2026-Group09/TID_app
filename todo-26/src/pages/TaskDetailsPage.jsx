@@ -9,16 +9,7 @@ import {
 } from "../services/toDoService.js";
 import { getListMembers } from "../services/listMemberService.js";
 import WarningPopup from "../components/WarningPopup.jsx";
-import {
-  TextField,
-  Typography,
-  Button,
-  Select,
-  MenuItem,
-  Chip,
-  FormControl,
-  InputLabel,
-} from "@mui/material";
+import { TextField, Typography, Button, MenuItem, Chip } from "@mui/material";
 import dayjs from "dayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
@@ -26,8 +17,22 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import "dayjs/locale/da";
 import { getChipColor } from "../utils/chipUtils.js";
-import UserIcon from "../components/UserIcon.jsx";
+import UserChip from "../components/UserChip.jsx";
 import { ArrowBackOutlined } from "@mui/icons-material";
+
+const PRIORITY_OPTIONS = [
+  "No Priority",
+  "Low Priority",
+  "Medium Priority",
+  "High Priority",
+];
+
+const DIFFICULTY_OPTIONS = [
+  "No Difficulty",
+  "Low Difficulty",
+  "Medium Difficulty",
+  "High Difficulty",
+];
 
 export default function TaskDetailsPage() {
   const navigate = useNavigate();
@@ -159,20 +164,6 @@ export default function TaskDetailsPage() {
 
   const isPast = (date) => date !== "" && date < todayString();
 
-  const PRIORITY_OPTIONS = [
-    "No Priority",
-    "Low Priority",
-    "Medium Priority",
-    "High Priority",
-  ];
-
-  const DIFFICULTY_OPTIONS = [
-    "No Difficulty",
-    "Low Difficulty",
-    "Medium Difficulty",
-    "High Difficulty",
-  ];
-
   return (
     <div>
       <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="da">
@@ -183,8 +174,8 @@ export default function TaskDetailsPage() {
             <div className="form-field">
               <TextField
                 fullWidth
-                label={"Task Name"}
-                placeholder={"Task name..."}
+                label="Task Name"
+                placeholder="Task name..."
                 value={taskName}
                 onChange={(e) => setTaskName(e.target.value)}
               />
@@ -193,8 +184,8 @@ export default function TaskDetailsPage() {
             <div className="form-field layout-row layout-equal-children">
               <DatePicker
                 label="Due Date"
-                // Can be left out when setting adapterLocale="da" in LocalizationProvider,
-                // however, the display format will be DD.MM.YYYY, i.e., "." instead of "-"
+                // Can be left out when setting adapterLocale="da" in LocalizationProvider.
+                // However, keep, if we want "-" instead of "." as separators.
                 format="DD-MM-YYYY"
                 displayWeekNumber
                 minDate={dayjs(todayString())}
@@ -221,92 +212,83 @@ export default function TaskDetailsPage() {
             </div>
 
             <div className="form-field">
-              <FormControl fullWidth>
-                <InputLabel>Priority</InputLabel>
-                <Select
-                  value={priority}
-                  label="Priority"
-                  onChange={(e) => setPriority(e.target.value)}
-                  // Render selected priority as color-coded chip inside closed input
-                  renderValue={(value) => (
+              <TextField
+                select
+                fullWidth
+                label="Priority"
+                value={priority}
+                onChange={(e) => setPriority(e.target.value)}
+                SelectProps={{
+                  // Display the selected priority as a color-coded chip
+                  renderValue: (value) => (
                     <Chip label={value} color={getChipColor(value)} />
-                  )}
-                >
-                  {/* Render each priority option as matching color-coded chip */}
-                  {PRIORITY_OPTIONS.map((option) => (
-                    <MenuItem key={option} value={option}>
-                      <Chip label={option} color={getChipColor(option)} />
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+                  ),
+                }}
+              >
+                {/* Render each priority option as a color-coded chip */}
+                {PRIORITY_OPTIONS.map((option) => (
+                  <MenuItem key={option} value={option}>
+                    <Chip label={option} color={getChipColor(option)} />
+                  </MenuItem>
+                ))}
+              </TextField>
             </div>
 
             <div className="form-field">
-              <FormControl fullWidth>
-                <InputLabel>Difficulty</InputLabel>
-                <Select
-                  value={difficulty}
-                  label="Difficulty"
-                  onChange={(e) => setDifficulty(e.target.value)}
-                  renderValue={(value) => (
+              <TextField
+                select
+                fullWidth
+                label="Difficulty"
+                value={difficulty}
+                onChange={(e) => setDifficulty(e.target.value)}
+                SelectProps={{
+                  // Display the selected difficulty as a color-coded chip
+                  renderValue: (value) => (
                     <Chip label={value} color={getChipColor(value)} />
-                  )}
-                >
-                  {DIFFICULTY_OPTIONS.map((option) => (
-                    <MenuItem key={option} value={option}>
-                      <Chip label={option} color={getChipColor(option)} />
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+                  ),
+                }}
+              >
+                {/* Render each difficulty option as a color-coded chip */}
+                {DIFFICULTY_OPTIONS.map((option) => (
+                  <MenuItem key={option} value={option}>
+                    <Chip label={option} color={getChipColor(option)} />
+                  </MenuItem>
+                ))}
+              </TextField>
             </div>
 
             <div className="form-field">
-              <FormControl fullWidth>
-                <InputLabel>Assignee</InputLabel>
-                <Select
-                  // Fall back to "Unassigned" when assignee state is "" (unassigned in DB)
-                  value={assignee || "Unassigned"}
-                  label="Assignee"
-                  onChange={(e) => setAssignee(e.target.value)}
-                  // Render selected assignee (or Unassigned) as a neutral chip inside the closed input
-                  renderValue={(value) => (
-                    <Chip
-                      label={<UserIcon username={value || "Unassigned"} />}
-                      color="neutral"
-                    />
-                  )}
-                >
-                  {/* Unassigned default option */}
-                  <MenuItem value="Unassigned">
-                    <Chip
-                      label={<UserIcon username="Unassigned" />}
-                      color="neutral"
-                    />
+              <TextField
+                select
+                fullWidth
+                label="Assigned to"
+                // Fall back to "Unassigned" when when no assignee is selected
+                value={assignee || "Unassigned"}
+                onChange={(e) => setAssignee(e.target.value)}
+                SelectProps={{
+                  // Display the selected assignee as a chip
+                  renderValue: (value) => (
+                    <UserChip username={value || "Unassigned"} />
+                  ),
+                }}
+              >
+                {/* Default unassigned option */}
+                <MenuItem value="Unassigned">
+                  <UserChip username="Unassigned" />
+                </MenuItem>
+
+                {/* List owner option */}
+                <MenuItem value={list.get("owner").get("username")}>
+                  <UserChip username={list.get("owner").get("username")} />
+                </MenuItem>
+
+                {/* List member options */}
+                {members.map((member) => (
+                  <MenuItem key={member.memberId} value={member.username}>
+                    <UserChip username={member.username} />
                   </MenuItem>
-                  {/* List owner option */}
-                  <MenuItem value={list.get("owner").get("username")}>
-                    <Chip
-                      label={
-                        <UserIcon
-                          username={list.get("owner").get("username")}
-                        />
-                      }
-                      color="neutral"
-                    />
-                  </MenuItem>
-                  {/* List member options */}
-                  {members.map((member) => (
-                    <MenuItem key={member.memberId} value={member.username}>
-                      <Chip
-                        label={<UserIcon username={member.username} />}
-                        color="neutral"
-                      />
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+                ))}
+              </TextField>
             </div>
 
             <div className="form-field">
@@ -328,7 +310,7 @@ export default function TaskDetailsPage() {
             </Button>
             <Button
               type="button"
-              variant="soft"
+              variant="outlined"
               color="danger"
               onClick={() => setShowWarning(true)}
             >
