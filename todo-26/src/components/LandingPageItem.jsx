@@ -7,7 +7,7 @@ import CheckBoxIcon from "@mui/icons-material/CheckBox";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import StickyNote2OutlinedIcon from '@mui/icons-material/StickyNote2Outlined';
-import UserIcon from "./UserIcon";
+import UserChip from "../components/UserChip.jsx";
 
 export default function LandingPageItem({
   ToDoElem,
@@ -79,10 +79,7 @@ export default function LandingPageItem({
             }
           />
         )}
-        <Chip
-          label={<UserIcon username={ToDoElem.assignee} />}
-          color="neutral"
-        />
+        <UserChip username={ToDoElem.assignee} />
         {ToDoElem.note && <Chip label={<StickyNote2OutlinedIcon fontSize="small"/>} color="neutral" />}
       </div>
 
