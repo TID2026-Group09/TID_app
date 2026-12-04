@@ -8,6 +8,7 @@ import { getChipColor, shouldShowChip } from "../utils/chipUtils";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import StickyNote2OutlinedIcon from '@mui/icons-material/StickyNote2Outlined';
 
 export default function ToDoItem({ ToDoElem, onToggle, onRemove }) {
   const [showWarning, setShowWarning] = useState(false);
@@ -99,6 +100,8 @@ export default function ToDoItem({ ToDoElem, onToggle, onRemove }) {
             color="neutral"
           />
         )}
+        
+        {ToDoElem.note && <Chip label={<StickyNote2OutlinedIcon fontSize="small"/>} color="neutral" />}
       </div>
 
       {/* Show warning popup when delete button is clicked */}

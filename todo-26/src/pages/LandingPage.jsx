@@ -24,8 +24,12 @@ export default function LandingPage() {
       <Typography variant="h1">My Lists</Typography>
       <div className="layout-column">
         <Typography variant="b1">
-          Create lists and see your most important tasks for each list, based on
-          their due date and priority.
+          Create lists and see your{" "}
+          <strong className="text-emphasized">most important tasks</strong> for
+          each list, based on their{" "}
+          <strong className="text-emphasized">due date</strong>,{" "}
+          <strong className="text-emphasized">priority</strong> and{" "}
+          <strong className="text-emphasized">difficulty</strong>.
         </Typography>
         <TextForm
           onButtonClick={handleAddList}

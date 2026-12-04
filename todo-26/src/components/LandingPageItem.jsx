@@ -6,6 +6,8 @@ import { isOverdue, formatDate } from "../services/dateService";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import StickyNote2OutlinedIcon from '@mui/icons-material/StickyNote2Outlined';
+import UserIcon from "./UserIcon";
 
 export default function SimpleToDoItem({
   ToDoElem,
@@ -65,19 +67,24 @@ export default function SimpleToDoItem({
         </IconButton>
       </div>
 
-      {ToDoElem.dueDate && (
-        <div
-          className="layout-row-wrap layout-row-wrap--indented"
-          onClick={openDetails}
-        >
+      <div
+        className="layout-row-wrap layout-row-wrap--indented"
+        onClick={openDetails}
+      >
+        {ToDoElem.dueDate && (
           <Chip
             label={formatDate(ToDoElem)}
             color={
               isOverdue(ToDoElem.dueDate, ToDoElem.dueTime) ? "high" : "neutral"
             }
           />
-        </div>
-      )}
+        )}
+        <Chip
+          label={<UserIcon username={ToDoElem.assignee} />}
+          color="neutral"
+        />
+        {ToDoElem.note && <Chip label={<StickyNote2OutlinedIcon fontSize="small"/>} color="neutral" />}
+      </div>
 
       {/* Show warning popup when delete button is clicked */}
       {showWarning && (

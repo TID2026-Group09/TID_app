@@ -11,6 +11,9 @@ export const chipTheme = {
       }),
       label: {
         padding: 0, // Remove MUI's default horizontal padding, to let root padding control spacing
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
       },
     },
     variants: [
