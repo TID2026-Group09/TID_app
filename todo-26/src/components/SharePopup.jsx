@@ -6,7 +6,7 @@ import {
 } from "../services/listMemberService.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import UserIcon from "./UserIcon.jsx";
+import UserIconName from "./UserIconName.jsx";
 import TextForm from "./TextForm.jsx";
 import WarningPopup from "./WarningPopup.jsx";
 import Popup from "./Popup.jsx";
@@ -67,46 +67,50 @@ export default function ShareComponent({
     : 0;
 
   return (
-  <>
-    <Popup title="List Sharing" onClose={onClose} describedBy="popup-message">
-      <div className="layout-column">
-        <Typography id="popup-message">
-          Manage who has access to this list and share it with other users.
-        </Typography>
+    <>
+      <Popup title="List Sharing" onClose={onClose} describedBy="popup-message">
+        <div className="layout-column">
+          <Typography id="popup-message">
+            Manage who has access to this list and share it with other users.
+          </Typography>
 
-        <TextForm
-          onButtonClick={handleShare}
-          buttonText="Share"
-          label={"Username"}
-          placeholder="Enter a username..."
-          tooltipText="Enter the username of the user you want to share this list with"
-        />
-        {error && <Typography color="error">{error}</Typography>}
-        <Typography>Owner:</Typography>
-        <UserIcon user={{ username: list.get("owner").get("username") }} />
-        <Typography>Currently shared with:</Typography>
-        {members.length === 0 ? (
-          <Typography>The list has not been shared with anyone yet.</Typography>
-        ) : (
-          <ul className="layout-column">
-            {members.map((member) => (
-              <li className="layout-row layout-between" key={member.memberId}>
-                <UserIcon user={member} />
-                <Button
-                  variant="outlined"
-                  color="danger"
-                  size="small"
-                  onClick={() => setMemberToRemove(member)}
-                  aria-label={`Remove ${member.username} from list`}
-                >
-                  Remove
-                </Button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </Popup>
+          <TextForm
+            onButtonClick={handleShare}
+            buttonText="Share"
+            label={"Username"}
+            placeholder="Enter a username..."
+            tooltipText="Enter the username of the user you want to share this list with"
+          />
+          {error && <Typography color="error">{error}</Typography>}
+          <Typography>Owner:</Typography>
+          <UserIconName
+            user={{ username: list.get("owner").get("username") }}
+          />
+          <Typography>Currently shared with:</Typography>
+          {members.length === 0 ? (
+            <Typography>
+              The list has not been shared with anyone yet.
+            </Typography>
+          ) : (
+            <ul className="layout-column">
+              {members.map((member) => (
+                <li className="layout-row layout-between" key={member.memberId}>
+                  <UserIconName user={member} />
+                  <Button
+                    variant="outlined"
+                    color="danger"
+                    size="small"
+                    onClick={() => setMemberToRemove(member)}
+                    aria-label={`Remove ${member.username} from list`}
+                  >
+                    Remove
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </Popup>
 
       {/* One warning popup, for the member that was clicked */}
       {memberToRemove && (

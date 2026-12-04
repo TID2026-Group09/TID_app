@@ -2,7 +2,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@mui/material";
 import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
-import UserIcon from "./UserIcon";
+import UserIconName from "./UserIconName";
 
 export default function Navbar({
   user,
@@ -52,7 +52,7 @@ export default function Navbar({
             </Button>
           )}
 
-          <UserIcon user={user} variant="h2" />
+          <UserIconName user={user} variant="h2" />
 
           <Button
             color="inherit"

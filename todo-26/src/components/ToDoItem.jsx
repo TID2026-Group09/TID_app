@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import WarningPopup from "./WarningPopup";
 import { Typography, IconButton, Chip } from "@mui/material";
-import UserIcon from "./UserIcon";
+import UserChip from "./UserChip";
 import { isOverdue, formatDate } from "../services/dateService";
 import { getChipColor, shouldShowChip } from "../utils/chipUtils";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
@@ -95,10 +95,7 @@ export default function ToDoItem({ ToDoElem, onToggle, onRemove }) {
         )}
 
         {shouldShowChip(ToDoElem.assignee) && (
-          <Chip
-            label={<UserIcon username={ToDoElem.assignee} />}
-            color="neutral"
-          />
+          <UserChip username={ToDoElem.assignee} />
         )}
         
         {ToDoElem.note && <Chip label={<StickyNote2OutlinedIcon fontSize="small"/>} color="neutral" />}

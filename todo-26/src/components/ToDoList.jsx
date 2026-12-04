@@ -88,9 +88,12 @@ export default function ToDoList({ list }) {
       <Typography variant="h1">{list.get("listName")}</Typography>
       <div className="layout-column">
         <div className="layout-row-wrap layout-equal-children">
+          <Button variant="outlined" onClick={() => setShowSharing(true)}>
+            Share List
+          </Button>
           {isOwner ? (
             <Button
-              variant="soft"
+              variant="outlined"
               color="danger"
               onClick={() => setDeleteListPopup(true)}
             >
@@ -98,17 +101,13 @@ export default function ToDoList({ list }) {
             </Button>
           ) : (
             <Button
-              variant="soft"
+              variant="outlined"
               color="danger"
               onClick={() => setLeavePopup(true)}
             >
               Leave List
             </Button>
           )}
-
-          <Button variant="outlined" onClick={() => setShowSharing(true)}>
-            Share List
-          </Button>
         </div>
 
         <div className="surface">
