@@ -7,7 +7,6 @@ export const chipTheme = {
         height: "auto", // Fit content height
         borderRadius: shape.borderRadius.chip,
         padding: `${theme.spacing(1)} ${theme.spacing(2)}`,
-        ...theme.typography.chip,
       }),
       label: {
         padding: 0, // Remove MUI's default horizontal padding, to let root padding control spacing

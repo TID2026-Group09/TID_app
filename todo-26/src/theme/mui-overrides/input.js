@@ -45,7 +45,6 @@ export const inputTheme = {
   MuiInputLabel: {
     styleOverrides: {
       root: ({ theme }) => ({
-        letterSpacing: theme.typography.label.letterSpacing,
         color: theme.palette.input.text.placeholder, // Resting state
 
         "&.MuiInputLabel-shrink": {
