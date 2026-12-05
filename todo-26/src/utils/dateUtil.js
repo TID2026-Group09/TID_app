@@ -24,3 +24,11 @@ export function isOverdue(date, time) {
 
   return convertToDateObject(date, time) < new Date();
 }
+
+export function isPastDate(dueDate) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const due = new Date(dueDate);
+  due.setHours(0, 0, 0, 0);
+  return due < today;
+}

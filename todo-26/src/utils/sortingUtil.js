@@ -1,4 +1,4 @@
-import { convertToDateObject } from "./dateService";
+import { convertToDateObject } from "./dateUtil";
 
 // Constants for prioritizing tasks
 const PRIORITY_RANK = {

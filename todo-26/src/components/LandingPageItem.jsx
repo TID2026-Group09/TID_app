@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import WarningPopup from "./WarningPopup";
 import { Typography, IconButton, Chip } from "@mui/material";
-import { isOverdue, formatDate } from "../services/dateService";
+import { isOverdue, formatDate } from "../utils/dateUtil.js";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
