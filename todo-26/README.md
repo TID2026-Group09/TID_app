@@ -39,9 +39,13 @@ The overall styling of the app is found in `App.css` together with `App.jsx` and
 The rest of the relevant project files are found in subfolders in todo-26 > src. 
 
 `components`: all reusable components, such as text forms, to do item components, the navigation bar, popups, etc.
+
 `pages`: page components, i.e., whole app screens.
+
 `services`: business logic with database access and importing parse. 
+
 `theme`: styling, including overrides of Material UI components that have been used for this project. 
+
 `utils`: additional helper functions for functionality such as sorting and formatting chips and dates. 
 
 ## About
