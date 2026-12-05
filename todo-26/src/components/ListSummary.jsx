@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Typography } from "@mui/material";
+import { Typography, Tooltip } from "@mui/material";
 import LandingPageItem from "./LandingPageItem.jsx";
 import {
   fetchToDos,
@@ -9,9 +9,16 @@ import {
 } from "../services/toDoService.js";
 import { prioritizeTasks } from "../services/sortingService.js";
 import { getCurrentUser } from "../services/authService.js";
+import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
 
 export default function ToDoList({ list }) {
   const [toDoList, setToDoList] = useState([]);
+
+  // Shared if the list's ACL has more than one permission entry,
+  // i.e., at least one user besides the owner has access to it
+  // (permissionsById maps each user's ID to their permissions;
+  // ?. and ?? {} prevent errors if ACL is missing (undefined))
+  const isShared = Object.keys(list.getACL()?.permissionsById ?? {}).length > 1;
 
   // Filter and sort tasks to only have active tasks that are either
   // assigned to the current user or not assigned
@@ -62,8 +69,20 @@ export default function ToDoList({ list }) {
 
   return (
     <div>
-      <Link to={`/lists/${list.id}`} className="text-link">
+      {/* Full-row link */}
+      <Link
+        to={`/lists/${list.id}`}
+        className="text-link layout-row layout-between"
+        aria-label={
+          isShared ? `${list.get("listName")} (Shared list)` : undefined
+        }
+      >
         <Typography variant="h2">{list.get("listName")}</Typography>
+        {isShared && (
+          <Tooltip title="Shared list">
+            <GroupOutlinedIcon sx={{ mb: "12px" }} aria-hidden="true" />
+          </Tooltip>
+        )}
       </Link>
       <div className="layout-column">
         {relevantTasks.filter((elem) => elem.done === false).length === 0 ? (
