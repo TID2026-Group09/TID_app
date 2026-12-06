@@ -7,7 +7,7 @@ import {
   setToDoDone,
   deleteToDo,
 } from "../services/toDoService.js";
-import { prioritizeTasks } from "../services/sortingService.js";
+import { prioritizeTasks } from "../utils/sortingUtil.js";
 import { getCurrentUser } from "../services/authService.js";
 import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
 

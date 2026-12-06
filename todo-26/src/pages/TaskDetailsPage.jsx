@@ -8,7 +8,7 @@ import {
   createDummyListWithId,
 } from "../services/toDoService.js";
 import { getListMembers } from "../services/listMemberService.js";
-import { isOverdue } from "../services/dateService.js";
+import { isOverdue, isPastDate } from "../utils/dateUtil.js";
 import WarningPopup from "../components/WarningPopup.jsx";
 import { TextField, Typography, Button, MenuItem, Chip } from "@mui/material";
 import dayjs from "dayjs";
@@ -120,10 +120,16 @@ export default function TaskDetailsPage() {
       setSaveError("The task name cannot be empty.");
       return;
     }
+
     if (dueDate !== originalDueDate && isOverdue(dueDate, dueTime)) {
-      setSaveError("The due date cannot be in the past.");
+      setSaveError(
+        isPastDate(dueDate)
+          ? "The due date cannot be in the past."
+          : "The due time cannot be in the past.",
+      );
       return;
     }
+
     try {
       await updateToDo(todoId, {
         taskName,
