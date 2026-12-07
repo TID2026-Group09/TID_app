@@ -90,6 +90,10 @@ export default function ToDoList({ list }) {
       <div className="layout-column">
         {!toDoList ? (
           <Typography>Loading...</Typography>
+        ) : toDoList.length === 0 ? (
+            <Typography>
+              There are no tasks on this list.
+            </Typography>
         ) : relevantTasks.length === 0 ? (
           <>
             <Typography>
