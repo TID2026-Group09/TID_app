@@ -91,9 +91,7 @@ export default function ToDoList({ list }) {
         {!toDoList ? (
           <Typography>Loading...</Typography>
         ) : toDoList.length === 0 ? (
-            <Typography>
-              There are no tasks on this list.
-            </Typography>
+          <Typography>There are no tasks on this list.</Typography>
         ) : relevantTasks.length === 0 ? (
           <>
             <Typography>
@@ -108,7 +106,7 @@ export default function ToDoList({ list }) {
             </Typography>
           </>
         ) : (
-          <ul className="layout-column">
+          <ul className="list-reset layout-column">
             {visibleTasks.map((task) => (
               <LandingPageItem
                 key={task.id}

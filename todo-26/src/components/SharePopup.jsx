@@ -92,7 +92,7 @@ export default function ShareComponent({
               The list has not been shared with anyone yet.
             </Typography>
           ) : (
-            <ul className="layout-column">
+            <ul className="list-reset layout-column">
               {members.map((member) => (
                 <li className="layout-row layout-between" key={member.memberId}>
                   <UserIconName user={member} />

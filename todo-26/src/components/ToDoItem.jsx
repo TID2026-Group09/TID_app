@@ -38,7 +38,7 @@ export default function ToDoItem({ ToDoElem, onToggle, onRemove }) {
         </IconButton>
 
         <span
-          className={ToDoElem.done ? "done" : ""}
+          className={`text-link ${ToDoElem.done ? "done" : ""}`}
           role="button"
           tabIndex={0}
           onClick={openDetails}

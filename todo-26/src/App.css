@@ -1,12 +1,3 @@
-/***** GLOBAL *****/
-
-/* Include padding and border in element dimensions */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
 /***** APP LAYOUT *****/
 
 /* Overall app content */
@@ -56,7 +47,6 @@
 /* Horizontal layout that wraps children when necessary */
 .layout-row-wrap {
   display: flex;
-  flex-direction: row;
   flex-wrap: wrap;
   gap: calc(var(--mui-spacing) * 2);
   width: 100%;
@@ -101,21 +91,28 @@
 }
 
 .text-link {
-  color: var(--mui-palette-primary-dark);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--mui-spacing);
+  border-radius: var(--mui-shape-borderRadius);
 }
 
 .text-link:hover {
   text-decoration: underline;
+  text-decoration-color: var(--mui-palette-primary-dark);
+  text-underline-offset: 0.25em;
 }
 
-/***** GENERAL ELEMENTS *****/
+.text-link:focus-visible {
+  outline: 2px solid var(--mui-palette-primary-main);
+  outline-offset: 2px;
+}
 
-/* Unordered list */
-ul {
+/***** LIST *****/
+
+/* Unstyled list reset */
+.list-reset {
   list-style-type: none;
   padding-left: 0;
   margin: 0;

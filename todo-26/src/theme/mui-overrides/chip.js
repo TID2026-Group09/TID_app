@@ -4,7 +4,8 @@ export const chipTheme = {
   MuiChip: {
     styleOverrides: {
       root: ({ theme }) => ({
-        height: "auto", // Fit content height
+        ...theme.typography.chip,
+        height: "auto",
         borderRadius: shape.borderRadius.chip,
         padding: `${theme.spacing(1)} ${theme.spacing(2)}`,
       }),

@@ -1,4 +1,5 @@
-import { borders } from "../design-tokens";
+import { borders } from "../design-tokens.js";
+
 export const buttonTheme = {
   MuiButton: {
     defaultProps: {
@@ -26,7 +27,7 @@ export const buttonTheme = {
 
       // Small button sizing and typography
       sizeSmall: ({ theme }) => ({
-        ...theme.typography.buttonSmall, // Override MUI's small button typography to prevent text from being too small
+        ...theme.typography.button,
         height: "auto",
         width: "fit-content",
         padding: `0 ${theme.spacing(1)}`,
@@ -64,7 +65,6 @@ export const buttonTheme = {
       {
         props: { variant: "outlined", color: "danger" },
         style: ({ theme }) => ({
-          color: theme.palette.danger.main,
           borderColor: theme.palette.danger.main,
           "&:hover": {
             backgroundColor: theme.palette.danger.light,
