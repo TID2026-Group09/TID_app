@@ -5,7 +5,7 @@ import { fetchLists, createList } from "../services/toDoService.js";
 import ListSummary from "../components/ListSummary.jsx";
 
 export default function LandingPage() {
-  const [lists, setLists] = useState([]);
+  const [lists, setLists] = useState(null);
 
   useEffect(() => {
     async function load() {
@@ -17,6 +17,10 @@ export default function LandingPage() {
   async function handleAddList(name) {
     const created = await createList(name);
     setLists([...lists, created]);
+  }
+
+  if (!lists) {
+    return <Typography>Loading...</Typography>;
   }
 
   return (
