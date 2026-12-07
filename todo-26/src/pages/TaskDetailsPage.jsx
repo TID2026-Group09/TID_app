@@ -114,6 +114,16 @@ export default function TaskDetailsPage() {
     );
   }
 
+  function goBack() {
+    // Came from inside the app (e.g., from a list page): pop the task entry so the stack stays clean
+    if (window.history.state?.idx > 0) {
+      navigate(-1);
+    } else {
+      // Direct visit or refreshed in a new tab: no earlier entry, so go to the fallback
+      navigate(returnPath, { replace: true });
+    }
+  }
+
   async function handleSave(e) {
     e.preventDefault();
     if (taskName === "") {
@@ -140,7 +150,7 @@ export default function TaskDetailsPage() {
         assignee,
         note,
       });
-      navigate(returnPath, { replace: true });
+      goBack();
     } catch (err) {
       setSaveError("Could not save the task.");
     }
@@ -149,7 +159,7 @@ export default function TaskDetailsPage() {
   async function handleDelete() {
     try {
       await deleteToDo(todoId);
-      navigate(returnPath);
+      goBack();
     } catch (err) {
       setShowWarning(false);
       setSaveError("Could not delete the task.");

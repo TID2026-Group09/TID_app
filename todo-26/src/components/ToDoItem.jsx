@@ -16,11 +16,9 @@ export default function ToDoItem({ ToDoElem, onToggle, onRemove }) {
   const { listId } = useParams();
   const { pathname } = useLocation();
 
+  // Store the current page's path from useLocation(), such as "/" or "/lists/abc"
   function openDetails() {
-    // Replace history so TaskDetailsPage is excluded from Back navigation,
-    // and pass the origin route so Save, Delete, and Navbar Back know where to return
     navigate(`/lists/${listId}/${ToDoElem.id}`, {
-      replace: true,
       state: { from: pathname },
     });
   }

@@ -22,18 +22,15 @@ export default function Navbar({
       return;
     }
 
-    // Go back to the previous page passed in router state (instead of browser history)
-    if (location.state?.from) {
-      navigate(location.state.from, { replace: true });
+    // Came from inside the app (e.g., from a list page): pop the task entry so the stack stays clean
+    if (window.history.state?.idx > 0) {
+      navigate(-1);
       return;
     }
 
-    // Otherwise step back within the app, or fall back to landing page on direct visits
-    if (window.history.state?.idx > 0) {
-      navigate(-1);
-    } else {
-      navigate("/", { replace: true });
-    }
+    // If a state was passed to the location, navigate back to that state (e.g., from TaskDetailsPage).
+    // Else, navigate to the root ("/") as a fallback.
+    navigate(location.state?.from || "/", { replace: true });
   }
 
   return (
