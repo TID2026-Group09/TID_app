@@ -2,14 +2,14 @@ import { convertToDateObject } from "./dateUtil";
 
 // Constants for prioritizing tasks
 const PRIORITY_RANK = {
-  "High priority": 0,
-  "Medium priority": 1,
-  "Low priority": 2,
+  "High Priority": 0,
+  "Medium Priority": 1,
+  "Low Priority": 2,
 };
 const DIFFICULTY_RANK = {
-  "High difficulty": 0,
-  "Medium difficulty": 1,
-  "Low difficulty": 2,
+  "High Difficulty": 0,
+  "Medium Difficulty": 1,
+  "Low Difficulty": 2,
 };
 const rank = (map, value) => map[value] ?? 3; // anything else (incl. "No difficulty") = 3
 
