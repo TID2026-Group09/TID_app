@@ -212,11 +212,13 @@ export default function TaskDetailsPage() {
                 label="Priority"
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                SelectProps={{
-                  // Display the selected priority as a color-coded chip
-                  renderValue: (value) => (
-                    <Chip label={value} color={getChipColor(value)} />
-                  ),
+                slotProps={{
+                  select: {
+                    // Display the selected priority as a color-coded chip
+                    renderValue: (value) => (
+                      <Chip label={value} color={getChipColor(value)} />
+                    ),
+                  },
                 }}
               >
                 {/* Render each priority option as a color-coded chip */}
@@ -235,11 +237,13 @@ export default function TaskDetailsPage() {
                 label="Difficulty"
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value)}
-                SelectProps={{
-                  // Display the selected difficulty as a color-coded chip
-                  renderValue: (value) => (
-                    <Chip label={value} color={getChipColor(value)} />
-                  ),
+                slotProps={{
+                  select: {
+                    // Display the selected difficulty as a color-coded chip
+                    renderValue: (value) => (
+                      <Chip label={value} color={getChipColor(value)} />
+                    ),
+                  },
                 }}
               >
                 {/* Render each difficulty option as a color-coded chip */}
@@ -259,11 +263,13 @@ export default function TaskDetailsPage() {
                 // Fall back to "Unassigned" when when no assignee is selected
                 value={assignee || "Unassigned"}
                 onChange={(e) => setAssignee(e.target.value)}
-                SelectProps={{
-                  // Display the selected assignee as a chip
-                  renderValue: (value) => (
-                    <UserChip username={value || "Unassigned"} />
-                  ),
+                slotProps={{
+                  select: {
+                    // Display the selected assignee as a chip
+                    renderValue: (value) => (
+                      <UserChip username={value || "Unassigned"} />
+                    ),
+                  },
                 }}
               >
                 {/* Default unassigned option */}
