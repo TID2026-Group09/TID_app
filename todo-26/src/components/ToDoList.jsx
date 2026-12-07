@@ -14,7 +14,7 @@ import {
 import {
   prioritizeTasks,
   sortDoneDateDescending,
-} from "../services/sortingService.js";
+} from "../utils/sortingUtil.js";
 import { leaveList } from "../services/listMemberService.js";
 import { getCurrentUser } from "../services/authService.js";
 import WarningPopup from "./WarningPopup.jsx";
