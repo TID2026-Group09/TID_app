@@ -12,7 +12,7 @@ import { getCurrentUser } from "../services/authService.js";
 import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
 
 export default function ToDoList({ list }) {
-  const [toDoList, setToDoList] = useState([]);
+  const [toDoList, setToDoList] = useState(null);
 
   // Shared if the list's ACL has more than one permission entry,
   // i.e., at least one user besides the owner has access to it
@@ -22,14 +22,16 @@ export default function ToDoList({ list }) {
 
   // Filter and sort tasks to only have active tasks that are either
   // assigned to the current user or not assigned
-  const relevantTasks = [...toDoList]
-    .filter(
-      (elem) =>
-        elem.done == false &&
-        (elem.assignee === getCurrentUser().get("username") ||
-          elem.assignee === "Unassigned"),
-    )
-    .sort(prioritizeTasks);
+  const relevantTasks = toDoList
+    ? [...toDoList]
+        .filter(
+          (elem) =>
+            elem.done == false &&
+            (elem.assignee === getCurrentUser().get("username") ||
+              elem.assignee === "Unassigned"),
+        )
+        .sort(prioritizeTasks)
+    : [];
 
   // Filter tasks with and without dueDate after priority
   const tasksWithDate = [...relevantTasks].filter((elem) => elem.dueDate);
@@ -84,8 +86,15 @@ export default function ToDoList({ list }) {
           </Tooltip>
         )}
       </Link>
+
       <div className="layout-column">
-        {relevantTasks.filter((elem) => elem.done === false).length === 0 ? (
+        {!toDoList ? (
+          <Typography>Loading...</Typography>
+        ) : toDoList.length === 0 ? (
+            <Typography>
+              There are no tasks on this list.
+            </Typography>
+        ) : relevantTasks.length === 0 ? (
           <>
             <Typography>
               No tasks are unassigned or assigned to you on this list.
