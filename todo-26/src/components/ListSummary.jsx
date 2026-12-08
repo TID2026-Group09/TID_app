@@ -17,7 +17,7 @@ export default function ToDoList({ list }) {
   // Shared if the list's ACL has more than one permission entry,
   // i.e., at least one user besides the owner has access to it
   // (permissionsById maps each user's ID to their permissions;
-  // ?. and ?? {} prevent errors if ACL is missing (undefined))
+  // ?. and ?? {} prevent errors if ACL is missing/undefined)
   const isShared = Object.keys(list.getACL()?.permissionsById ?? {}).length > 1;
 
   // Filter and sort tasks to only have active tasks that are either
@@ -71,21 +71,22 @@ export default function ToDoList({ list }) {
 
   return (
     <div>
-      {/* Full-row link */}
-      <Link
+      <Typography
+        variant="h2"
+        component={Link}
         to={`/lists/${list.id}`}
         className="text-link layout-row layout-between"
         aria-label={
           isShared ? `${list.get("listName")} (Shared list)` : undefined
         }
       >
-        <Typography variant="h2">{list.get("listName")}</Typography>
+        {list.get("listName")}
         {isShared && (
           <Tooltip title="Shared list">
-            <GroupOutlinedIcon sx={{ mb: "12px" }} aria-hidden="true" />
+            <GroupOutlinedIcon aria-hidden="true" />
           </Tooltip>
         )}
-      </Link>
+      </Typography>
 
       <div className="layout-column">
         {!toDoList ? (
