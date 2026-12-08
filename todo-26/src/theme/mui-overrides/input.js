@@ -3,12 +3,9 @@ const sharedOutlinedInputRootStyles = ({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
 
   // Input value & placeholder text
-  "& .MuiInputBase-input": {
-    color: theme.palette.input.text.filled,
-    "&::placeholder": {
-      color: theme.palette.input.text.placeholder,
-      opacity: 1, // Override browser default placeholder opacity
-    },
+  "& .MuiInputBase-input::placeholder": {
+    color: theme.palette.input.text.placeholder,
+    opacity: 1, // Override default lower opacity
   },
 
   // Outlined border states (default, hover, focus)
@@ -23,6 +20,10 @@ const sharedOutlinedInputRootStyles = ({ theme }) => ({
   "&.Mui-focused .MuiOutlinedInput-notchedOutline, &.Mui-focused .MuiPickersOutlinedInput-notchedOutline":
     {
       borderColor: theme.palette.input.border.focus,
+    },
+  "&.Mui-error .MuiOutlinedInput-notchedOutline, &.Mui-error .MuiPickersOutlinedInput-notchedOutline":
+    {
+      borderColor: theme.palette.input.border.error,
     },
 });
 
@@ -49,6 +50,10 @@ export const inputTheme = {
 
         "&.MuiInputLabel-shrink": {
           color: theme.palette.input.text.label, // Floating state
+        },
+
+        "&.Mui-error": {
+          color: theme.palette.input.border.error, // Error state (resting & floating)
         },
       }),
     },

@@ -54,7 +54,7 @@ export default function LandingPage() {
             </Typography>
           </>
         ) : (
-          <ul className="layout-column">
+          <ul className="list-reset layout-column">
             {lists.map((list) => (
               <li key={list.id} className="surface">
                 <ListSummary key={list.id} list={list} />

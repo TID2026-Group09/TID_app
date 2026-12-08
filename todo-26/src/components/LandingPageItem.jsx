@@ -21,10 +21,10 @@ export default function LandingPageItem({
 
   // Store the current page's path from useLocation(), such as "/" or "/lists/abc"
   function openDetails() {
-  navigate(`/lists/${listId}/${ToDoElem.id}`, {
-    state: { from: pathname },
-  });
-}
+    navigate(`/lists/${listId}/${ToDoElem.id}`, {
+      state: { from: pathname },
+    });
+  }
 
   return (
     <li>
@@ -41,7 +41,7 @@ export default function LandingPageItem({
         </IconButton>
 
         <span
-          className={ToDoElem.done ? "done" : ""}
+          className={`text-link ${ToDoElem.done ? "done" : ""}`}
           role="button"
           tabIndex={0}
           onClick={openDetails}

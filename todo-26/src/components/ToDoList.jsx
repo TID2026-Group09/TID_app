@@ -121,7 +121,7 @@ export default function ToDoList({ list }) {
           0 ? (
             <Typography>No tasks yet. Enjoy your day!</Typography>
           ) : (
-            <ul className="layout-column">
+            <ul className="list-reset layout-column">
               {prioritizedTasks
                 .filter((elem) => elem.done === false)
                 .map((elem) => (
@@ -141,7 +141,7 @@ export default function ToDoList({ list }) {
           {completedToDos.filter((elem) => elem.done === true).length === 0 ? (
             <Typography>No tasks have been completed yet.</Typography>
           ) : (
-            <ul className="layout-column" style={{ opacity: 0.5 }}>
+            <ul className="list-reset layout-column" style={{ opacity: 0.5 }}>
               {completedToDos
                 .filter((elem) => elem.done === true)
                 .map((elem) => (
