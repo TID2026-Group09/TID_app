@@ -91,6 +91,7 @@
 }
 
 .text-link {
+  color: inherit;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -100,7 +101,7 @@
 
 .text-link:hover {
   text-decoration: underline;
-  text-decoration-color: var(--mui-palette-primary-dark);
+  text-decoration-color: inherit;
   text-underline-offset: 0.25em;
 }
 
