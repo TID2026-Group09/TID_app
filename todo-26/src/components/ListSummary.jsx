@@ -11,7 +11,7 @@ import { prioritizeTasks } from "../utils/sortingUtil.js";
 import { getCurrentUser } from "../services/authService.js";
 import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
 
-export default function ToDoList({ list }) {
+export default function ListSummary({ list }) {
   const [toDoList, setToDoList] = useState(null);
 
   // Shared if the list's ACL has more than one permission entry,

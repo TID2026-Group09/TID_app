@@ -2,7 +2,6 @@ import Parse from "./parse.js";
 
 const ToDoItem = Parse.Object.extend("ToDoItem");
 const List = Parse.Object.extend("List");
-const ListMember = Parse.Object.extend("ListMember");
 
 // Converts a Parse object to a plain JS object.
 // Pointers need to fetch their related class before they can proceed.
@@ -46,12 +45,8 @@ export async function createList(title) {
   return await list.save();
 }
 
-// Delete all list memberships and to dos for a list and then the list
+// Memberships of and to dos on the list are autumatically deleted on the server with a beforeDelete trigger
 export async function deleteList(list) { 
-  const members = await new Parse.Query(ListMember).equalTo("list", list).findAll();
-  const todos = await new Parse.Query(ToDoItem).equalTo("list", list).findAll();
-
-  await Parse.Object.destroyAll([...members, ...todos]);
   await list.destroy();
 }
 

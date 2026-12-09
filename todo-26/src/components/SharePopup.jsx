@@ -12,7 +12,7 @@ import WarningPopup from "./WarningPopup.jsx";
 import Popup from "./Popup.jsx";
 import { getCurrentUser } from "../services/authService.js";
 
-export default function ShareComponent({
+export default function SharePopup({
   list,
   todos,
   onRemoveAccess,

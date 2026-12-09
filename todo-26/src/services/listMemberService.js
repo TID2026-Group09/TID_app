@@ -27,7 +27,7 @@ export async function shareList(list, username) {
   existingMembers.forEach((m) => m.setACL(acl));
 
   if (existingMembers.filter((m) => m.get("user").id === user.id).length > 0) {
-    throw new Error("User already has access to this list.");
+    throw new Error("The user already has access to this list.");
   }
 
   if (list.get("owner").id === user.id) {
@@ -54,7 +54,7 @@ export async function removeUserFromList(list, memberId) {
     .get(memberId);
 
   if (member.get("list").id !== list.id) {
-    throw new Error("Member does not belong to this list.");
+    throw new Error("The member does not belong to this list.");
   }
 
   // Remove the user's access to the list and all its tasks

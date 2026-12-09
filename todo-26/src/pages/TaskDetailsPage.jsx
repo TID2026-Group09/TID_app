@@ -152,7 +152,7 @@ export default function TaskDetailsPage() {
       });
       goBack();
     } catch (err) {
-      setSaveError("Could not save the task.");
+      setSaveError(err.message || "Could not save the task.");
     }
   }
 
