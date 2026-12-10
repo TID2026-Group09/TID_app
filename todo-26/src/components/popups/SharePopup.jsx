@@ -1,23 +1,18 @@
-import { Typography, Button, IconButton } from "@mui/material";
+import { Typography, Button } from "@mui/material";
 import {
   shareList,
   getListMembers,
   removeUserFromList,
-} from "../services/listMemberService.js";
+} from "../../services/listMemberService.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import UserIconName from "./UserIconName.jsx";
-import TextForm from "./TextForm.jsx";
+import UserIconName from "../UserIconName.jsx";
+import TextForm from "../TextForm.jsx";
 import WarningPopup from "./WarningPopup.jsx";
 import Popup from "./Popup.jsx";
-import { getCurrentUser } from "../services/authService.js";
+import { getCurrentUser } from "../../services/authService.js";
 
-export default function SharePopup({
-  list,
-  todos,
-  onRemoveAccess,
-  onClose,
-}) {
+export default function SharePopup({ list, todos, onRemoveAccess, onClose }) {
   const navigate = useNavigate();
   // Get the list of members with access to the list
   const [members, setMembers] = useState([]);
