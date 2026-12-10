@@ -9,6 +9,7 @@ import {
 } from "../services/toDoService.js";
 import { getListMembers } from "../services/listMemberService.js";
 import { isOverdue, isPastDate } from "../utils/dateUtil.js";
+import { PRIORITY_OPTIONS, DIFFICULTY_OPTIONS, UNASSIGNED } from "../constants/taskOptions.js";
 import WarningPopup from "../components/WarningPopup.jsx";
 import { TextField, Typography, Button, MenuItem, Chip } from "@mui/material";
 import dayjs from "dayjs";
@@ -20,20 +21,6 @@ import "dayjs/locale/da";
 import { getChipColor } from "../utils/chipUtils.js";
 import UserChip from "../components/UserChip.jsx";
 import { ArrowBackOutlined } from "@mui/icons-material";
-
-const PRIORITY_OPTIONS = [
-  "No Priority",
-  "Low Priority",
-  "Medium Priority",
-  "High Priority",
-];
-
-const DIFFICULTY_OPTIONS = [
-  "No Difficulty",
-  "Low Difficulty",
-  "Medium Difficulty",
-  "High Difficulty",
-];
 
 export default function TaskDetailsPage() {
   const navigate = useNavigate();

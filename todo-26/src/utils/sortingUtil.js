@@ -1,17 +1,7 @@
 import { convertToDateObject } from "./dateUtil";
+import { PRIORITY_RANK, DIFFICULTY_RANK } from "../constants/taskOptions.js";
 
-// Constants for prioritizing tasks
-const PRIORITY_RANK = {
-  "High Priority": 0,
-  "Medium Priority": 1,
-  "Low Priority": 2,
-};
-const DIFFICULTY_RANK = {
-  "High Difficulty": 0,
-  "Medium Difficulty": 1,
-  "Low Difficulty": 2,
-};
-const rank = (map, value) => map[value] ?? 3; // anything else (incl. "No difficulty") = 3
+const rank = (map, value) => map[value] ?? 3; // anything else (e.g., "No difficulty") = 3
 
 const dueTimestamp = (t) =>
   t.dueDate
