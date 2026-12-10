@@ -1,6 +1,13 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Typography, Button } from "@mui/material";
+import {
+  Typography,
+  Button,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+} from "@mui/material";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AddToDoForm from "./AddToDoForm.jsx";
 import ToDoItem from "./ToDoItem.jsx";
 import SharePopup from "./SharePopup.jsx";
@@ -25,6 +32,8 @@ export default function ToDoList({ list }) {
   const [showSharing, setShowSharing] = useState(false);
   const [leavePopup, setLeavePopup] = useState(false);
   const [deleteListPopup, setDeleteListPopup] = useState(false);
+  const [completedExpanded, setCompletedExpanded] = useState(false);
+
   const isOwner =
     list.get("owner").get("username") === getCurrentUser().get("username");
 
@@ -87,29 +96,6 @@ export default function ToDoList({ list }) {
     <div>
       <Typography variant="h1">{list.get("listName")}</Typography>
       <div className="layout-column">
-        <div className="layout-row-wrap layout-equal-children">
-          <Button variant="outlined" onClick={() => setShowSharing(true)}>
-            Share List
-          </Button>
-          {isOwner ? (
-            <Button
-              variant="outlined"
-              color="danger"
-              onClick={() => setDeleteListPopup(true)}
-            >
-              Delete List
-            </Button>
-          ) : (
-            <Button
-              variant="outlined"
-              color="danger"
-              onClick={() => setLeavePopup(true)}
-            >
-              Leave List
-            </Button>
-          )}
-        </div>
-
         <div className="surface">
           <Typography variant="h2">Add New Task</Typography>
           <AddToDoForm onAdd={handleAdd} label={"Task Name"} />
@@ -136,15 +122,27 @@ export default function ToDoList({ list }) {
           )}
         </div>
 
-        <div className="surface">
-          <Typography variant="h2">Completed Tasks</Typography>
-          {completedToDos.filter((elem) => elem.done === true).length === 0 ? (
-            <Typography>No tasks have been completed yet.</Typography>
-          ) : (
-            <ul className="list-reset layout-column" style={{ opacity: 0.5 }}>
-              {completedToDos
-                .filter((elem) => elem.done === true)
-                .map((elem) => (
+        <Accordion
+          expanded={completedExpanded}
+          onChange={(_, isExpanded) => setCompletedExpanded(isExpanded)}
+        >
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon />}
+            aria-controls="completed-tasks-content"
+            id="completed-tasks-header"
+          >
+            <Typography variant="h2">
+              Completed Tasks
+              {!completedExpanded && ` (${completedToDos.length})`}
+            </Typography>
+          </AccordionSummary>
+
+          <AccordionDetails id="completed-tasks-content">
+            {completedToDos.length === 0 ? (
+              <Typography>No tasks have been completed yet.</Typography>
+            ) : (
+              <ul className="list-reset layout-column" style={{ opacity: 0.5 }}>
+                {completedToDos.map((elem) => (
                   <ToDoItem
                     key={elem.id}
                     ToDoElem={elem}
@@ -152,7 +150,31 @@ export default function ToDoList({ list }) {
                     onRemove={handleRemove}
                   />
                 ))}
-            </ul>
+              </ul>
+            )}
+          </AccordionDetails>
+        </Accordion>
+
+        <div className="layout-row-wrap layout-equal-children">
+          <Button variant="contained" onClick={() => setShowSharing(true)}>
+            Share List
+          </Button>
+          {isOwner ? (
+            <Button
+              variant="outlined"
+              color="danger"
+              onClick={() => setDeleteListPopup(true)}
+            >
+              Delete List
+            </Button>
+          ) : (
+            <Button
+              variant="outlined"
+              color="danger"
+              onClick={() => setLeavePopup(true)}
+            >
+              Leave List
+            </Button>
           )}
         </div>
 

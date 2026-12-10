@@ -32,7 +32,7 @@ export default function ToDoItem({ ToDoElem, onToggle, onRemove }) {
             ToDoElem.done ? "Mark task as undone" : "Mark task as done"
           }
           aria-pressed={ToDoElem.done}
-          sx={{ color: "primary.dark" }}
+          sx={{ color: "primary.main" }}
         >
           {ToDoElem.done ? <CheckBoxIcon /> : <CheckBoxOutlineBlankIcon />}
         </IconButton>
