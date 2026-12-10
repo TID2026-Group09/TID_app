@@ -15,7 +15,7 @@ export default function UserChip({ user, username }) {
       color="neutral"
       label={
         <span className="layout-row">
-          <Icon sx={{ fontSize: 20 }} />
+          <Icon fontSize="small" />
           <Typography variant="chip">
             {isUnassigned ? "Unassigned" : name}
           </Typography>
