@@ -1,16 +1,18 @@
 import Parse from "./parse.js";
+import {
+  NO_PRIORITY,
+  NO_DIFFICULTY,
+  UNASSIGNED,
+} from "../constants/taskOptions.js";
 
 const ToDoItem = Parse.Object.extend("ToDoItem");
 const List = Parse.Object.extend("List");
-const ListMember = Parse.Object.extend("ListMember");
 
 // Converts a Parse object to a plain JS object.
 // Pointers need to fetch their related class before they can proceed.
 function toPlainObject(parseObject) {
   const list = parseObject.get("list");
-  const assignee = parseObject.get("assignee");
-  const priority = parseObject.get("priority");
-  const difficulty = parseObject.get("difficulty");
+
   return {
     id: parseObject.id,
     createdAt: parseObject.createdAt,
@@ -19,9 +21,9 @@ function toPlainObject(parseObject) {
     doneDate: parseObject.get("doneDate"),
     dueDate: parseObject.get("dueDate"),
     dueTime: parseObject.get("dueTime"),
-    priority: priority ? priority : "No Priority",
-    difficulty: difficulty ? difficulty : "No Difficulty",
-    assignee: assignee ? assignee : "Unassigned",
+    priority: parseObject.get("priority") || NO_PRIORITY,
+    difficulty: parseObject.get("difficulty") || NO_DIFFICULTY,
+    assignee: parseObject.get("assignee") || UNASSIGNED,
     note: parseObject.get("note"),
     list: list ? list.id : null,
   };
@@ -46,12 +48,8 @@ export async function createList(title) {
   return await list.save();
 }
 
-// Delete all list memberships and to dos for a list and then the list
-export async function deleteList(list) { 
-  const members = await new Parse.Query(ListMember).equalTo("list", list).findAll();
-  const todos = await new Parse.Query(ToDoItem).equalTo("list", list).findAll();
-
-  await Parse.Object.destroyAll([...members, ...todos]);
+// Memberships of and to dos on the list are autumatically deleted on the server with a beforeDelete trigger
+export async function deleteList(list) {
   await list.destroy();
 }
 
@@ -115,15 +113,15 @@ function applyDetails(item, details = {}) {
 
   // "No Priority" and "No Difficulty" is stored as the default options
   if (priority !== undefined) {
-    item.set("priority", priority || "No Priority");
+    item.set("priority", priority || NO_PRIORITY);
   }
   if (difficulty !== undefined) {
-    item.set("difficulty", difficulty || "No Difficulty");
+    item.set("difficulty", difficulty || NO_DIFFICULTY);
   }
 
   // Unassinged = no value in the database in case of username "Unassigned"
   if (assignee !== undefined) {
-    setOrUnset(item, "assignee", assignee === "Unassigned" ? "" : assignee);
+    setOrUnset(item, "assignee", assignee === UNASSIGNED ? "" : assignee);
   }
 
   setOrUnset(item, "note", note);
@@ -136,8 +134,8 @@ export async function createToDo(taskName, list, details = {}) {
   item.set("taskName", taskName);
   item.set("done", false);
   item.set("list", list);
-  item.set("priority", "No Priority");
-  item.set("difficulty", "No Difficulty");
+  item.set("priority", NO_PRIORITY);
+  item.set("difficulty", NO_DIFFICULTY);
 
   applyDetails(item, { ...details, taskName });
 

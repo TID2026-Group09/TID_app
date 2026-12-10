@@ -10,7 +10,7 @@ import {
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AddToDoForm from "./AddToDoForm.jsx";
 import ToDoItem from "./ToDoItem.jsx";
-import SharingComponent from "./SharePopup.jsx";
+import SharePopup from "./SharePopup.jsx";
 import {
   fetchToDos,
   createToDo,
@@ -87,7 +87,7 @@ export default function ToDoList({ list }) {
     navigate("/");
   }
 
-  // Passed to ShareComponent as a prop and used to update the list of tasks after a user is removed
+  // Passed to SharePopup as a prop and used to update the list of tasks after a user is removed
   async function handleRemoveAccess() {
     setToDoList(await fetchToDos(list));
   }
@@ -180,7 +180,7 @@ export default function ToDoList({ list }) {
 
         {/* Show sharing component when share button is clicked */}
         {showSharing && (
-          <SharingComponent
+          <SharePopup
             list={list}
             todos={toDoList}
             onRemoveAccess={handleRemoveAccess}

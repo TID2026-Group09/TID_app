@@ -1,3 +1,5 @@
+import { HIDDEN_CHIP_VALUES } from "../constants/taskOptions.js";
+
 /* Get chip color based on value */
 export const getChipColor = (value) => {
   if (value?.startsWith("Low")) return "low";
@@ -8,12 +10,7 @@ export const getChipColor = (value) => {
 };
 
 /* Values that should not be displayed as chips */
-const hiddenChipValues = [
-  "No Date",
-  "No Priority",
-  "No Difficulty",
-  "Unassigned",
-];
+const hiddenChipValues = HIDDEN_CHIP_VALUES;
 
 /* Check whether a chip should be displayed */
 export const shouldShowChip = (value) => {
