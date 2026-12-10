@@ -88,7 +88,10 @@ export default function TaskDetailsPage() {
         setAssignee(todo.assignee ?? "");
         setNote(todo.note ?? "");
       } catch (err) {
-        if (!cancelled) setLoadError("Task not found.");
+        if (!cancelled)
+          setLoadError(
+            "This task is not found, or you do not have access to it.",
+          );
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -106,10 +109,10 @@ export default function TaskDetailsPage() {
     return (
       <div className="layout-column">
         <Typography color="error">{loadError}</Typography>
-        <Link to={returnPath} className="text-link">
-          <ArrowBackOutlined />
+        <Typography component={Link} to={returnPath} className="text-link">
+          <ArrowBackOutlined fontSize="small" />
           {returnPath === "/" ? "Back to home" : "Back to list"}
-        </Link>
+        </Typography>
       </div>
     );
   }

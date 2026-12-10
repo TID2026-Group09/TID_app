@@ -26,10 +26,14 @@ export default function ListPage() {
     return (
       <div className="layout-column">
         <Typography color="error">{error}</Typography>
-        <Link to="/" className="text-link">
+        {/* <Link to="/" className="text-link">
           <ArrowBackOutlined />
           Back to all lists
-        </Link>
+        </Link> */}
+        <Typography component={Link} to="/" className="text-link">
+          <ArrowBackOutlined />
+          Back to all lists
+        </Typography>
       </div>
     );
   }
