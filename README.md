@@ -22,7 +22,6 @@ Due to the setup of the course for which this app is created, the newest version
 ### Running the app locally
 
 ```bash
-cd todo-26
 npm run dev
 ```
 
@@ -34,9 +33,9 @@ This is configured through the `base` in `vite.config.js`, since the app does no
 
 ## File Structure
 
-The overall styling of the app is found in `App.css` together with `App.jsx` and `main.jsx` in `todo-26`. 
+The overall styling of the app is found in `App.css` together with `App.jsx` and `main.jsx` in `src`. 
 
-The rest of the relevant project files are found in subfolders in `todo-26/src`. 
+The rest of the relevant project files are found in subfolders in `src`. 
 
 `components`: All reusable components, such as text forms, to-do item components, the navigation bar, popups, etc.
 
