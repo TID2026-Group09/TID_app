@@ -10,11 +10,21 @@ import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import StickyNote2OutlinedIcon from "@mui/icons-material/StickyNote2Outlined";
 
-export default function ToDoItem({ ToDoElem, onToggle, onRemove }) {
+export default function ToDoItem({
+  ToDoElem,
+  onToggle,
+  onRemove,
+  listId: listIdProp, // passed on pages that show tasks from several lists, i.e., LandingPage
+  compact = false, // hides priority and difficulty chips
+  alwaysShowAssignee = false, // shows assignee chip even if the assignee is unassigned
+}) {
   const [showWarning, setShowWarning] = useState(false);
   const navigate = useNavigate();
-  const { listId } = useParams();
+  const params = useParams();
   const { pathname } = useLocation();
+
+  // The prop wins; otherwise fall back to the :listId in the URL
+  const listId = listIdProp ?? params.listId;
 
   // Store the current page's path from useLocation(), such as "/" or "/lists/abc"
   function openDetails() {
@@ -22,6 +32,9 @@ export default function ToDoItem({ ToDoElem, onToggle, onRemove }) {
       state: { from: pathname },
     });
   }
+
+  const showAssigneeChip =
+    alwaysShowAssignee || shouldShowChip(ToDoElem.assignee);
 
   return (
     <li>
@@ -78,23 +91,21 @@ export default function ToDoItem({ ToDoElem, onToggle, onRemove }) {
           />
         )}
 
-        {shouldShowChip(ToDoElem.priority) && (
+        {!compact && shouldShowChip(ToDoElem.priority) && (
           <Chip
             label={ToDoElem.priority}
             color={getChipColor(ToDoElem.priority)}
           />
         )}
 
-        {shouldShowChip(ToDoElem.difficulty) && (
+        {!compact && shouldShowChip(ToDoElem.difficulty) && (
           <Chip
             label={ToDoElem.difficulty}
             color={getChipColor(ToDoElem.difficulty)}
           />
         )}
 
-        {shouldShowChip(ToDoElem.assignee) && (
-          <UserChip username={ToDoElem.assignee} />
-        )}
+        {showAssigneeChip && <UserChip username={ToDoElem.assignee} />}
 
         {ToDoElem.note && (
           <Chip

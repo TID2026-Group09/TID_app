@@ -18,8 +18,7 @@ export default function AddToDoForm({ onAdd }) {
 
   // Created a new task and let the user update the information
   async function onDetailedAdd() {
-    const dummyList = createDummyListWithId(listId);
-    const created = await createToDo(inputValue, dummyList);
+    const created = await createToDo(inputValue, listId);
     navigate(`/lists/${listId}/${created.id}`);
     setInputValue("");
   }

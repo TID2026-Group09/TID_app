@@ -20,7 +20,7 @@ export default function SharePopup({ list, todos, onRemoveAccess, onClose }) {
   const [error, setError] = useState("");
 
   async function fetchMembers() {
-    setMembers(await getListMembers(list));
+    setMembers(await getListMembers(list.id));
   }
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function SharePopup({ list, todos, onRemoveAccess, onClose }) {
   async function handleShare(username) {
     setError("");
     try {
-      await shareList(list, username);
+      await shareList(list.id, username);
       await fetchMembers();
     } catch (err) {
       setError(err.message);
@@ -40,9 +40,9 @@ export default function SharePopup({ list, todos, onRemoveAccess, onClose }) {
 
   // Remove the user's access and update member and to-do lists in UI
   async function handleUnshare(member) {
-    const isSelf = member.username === (await getCurrentUser()).get("username");
+    const isSelf = member.username === getCurrentUser().get("username");
 
-    await removeUserFromList(list, member.memberId);
+    await removeUserFromList(list.id, member.memberId);
 
     if (isSelf) {
       // They no longer have access to the list, so leave instead of refetching
@@ -78,13 +78,11 @@ export default function SharePopup({ list, todos, onRemoveAccess, onClose }) {
           />
           {error && <Typography color="error">{error}</Typography>}
           <Typography>Owner:</Typography>
-          <UserIconName
-            user={{ username: list.get("owner").get("username") }}
-          />
+          <UserIconName username={list.owner.username} />
           <Typography>Currently shared with:</Typography>
           {members.length === 0 ? (
             <Typography>
-              The list has not been shared with anyone yet.
+              The list is not currently shared with anyone.
             </Typography>
           ) : (
             <ul className="list-reset layout-column">
@@ -117,7 +115,7 @@ export default function SharePopup({ list, todos, onRemoveAccess, onClose }) {
                 <strong className="text-emphasized">
                   {" "}
                   remove {memberToRemove.username}'s access to the "
-                  {list.get("listName")}" list
+                  {list.listName}" list
                 </strong>
                 ?
               </Typography>

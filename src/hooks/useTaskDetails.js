@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import {
   fetchToDoById,
   fetchListById,
-  createDummyListWithId,
 } from "../services/toDoService.js";
 import { getListMembers } from "../services/listMemberService.js";
 
@@ -34,10 +33,9 @@ export function useTaskDetails(listId, todoId) {
       setLoadError(null);
       try {
         // Fetch the list, members of it and the todo item in parallel
-        const pointer = createDummyListWithId(listId);
         const [list, listMembers, todo] = await Promise.all([
           fetchListById(listId),
-          getListMembers(pointer),
+          getListMembers(listId),
           fetchToDoById(todoId),
         ]);
         if (cancelled) return;
