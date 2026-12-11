@@ -1,19 +1,14 @@
-import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Typography, Tooltip } from "@mui/material";
 import ToDoItem from "./ToDoItem.jsx";
 import { UNASSIGNED } from "../constants/taskOptions.js";
-import {
-  fetchToDos,
-  setToDoDone,
-  deleteToDo,
-} from "../services/toDoService.js";
+import { useTasks } from "../hooks/useTasks.js";
 import { prioritizeTasks } from "../utils/sortingUtil.js";
 import { getCurrentUser } from "../services/authService.js";
 import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
 
 export default function ListSummary({ list }) {
-  const [toDoList, setToDoList] = useState(null);
+  const { tasks, loading, error, toggleTask, removeTask } = useTasks(list);
 
   // Shared if the list's ACL has more than one permission entry,
   // i.e., at least one user besides the owner has access to it
@@ -23,16 +18,17 @@ export default function ListSummary({ list }) {
 
   // Filter and sort tasks to only have active tasks that are either
   // assigned to the current user or not assigned
-  const relevantTasks = toDoList
-    ? [...toDoList]
-        .filter(
-          (elem) =>
-            elem.done == false &&
-            (elem.assignee === getCurrentUser().get("username") ||
-              elem.assignee === UNASSIGNED),
-        )
-        .sort(prioritizeTasks)
-    : [];
+  const noActiveTasks =
+    tasks.filter((elem) => elem.done === false).length === 0;
+
+  const relevantTasks = [...tasks]
+    .filter(
+      (elem) =>
+        elem.done == false &&
+        (elem.assignee === getCurrentUser().get("username") ||
+          elem.assignee === UNASSIGNED),
+    )
+    .sort(prioritizeTasks);
 
   // Filter tasks with and without dueDate after priority
   const tasksWithDate = [...relevantTasks].filter((elem) => elem.dueDate);
@@ -44,31 +40,6 @@ export default function ListSummary({ list }) {
     ...tasksWithDate.slice(0, tasksPerList),
     ...tasksWithoutDate.slice(0, tasksPerList),
   ];
-
-  // Fetch all the to dos for the list on mount
-  useEffect(() => {
-    async function load() {
-      setToDoList(await fetchToDos(list));
-    }
-    load();
-    //const interval = setInterval(load, 5000);
-    //return () => clearInterval(interval);
-  }, []);
-
-  // Used when checking or unchecking tasks (also updates the doneDate)
-  async function handleToggle(id) {
-    const toDo = toDoList.find((t) => t.id === id);
-    const updated = await setToDoDone(id, !toDo.done);
-    setToDoList((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, ...updated } : t)),
-    );
-  }
-
-  // Passed to ToDoItem as a prop and used when deleting tasks
-  async function handleRemove(idToDelete) {
-    await deleteToDo(idToDelete);
-    setToDoList(toDoList.filter((t) => t.id !== idToDelete));
-  }
 
   return (
     <div>
@@ -90,10 +61,12 @@ export default function ListSummary({ list }) {
       </Typography>
 
       <div className="layout-column">
-        {!toDoList ? (
+        {loading ? (
           <Typography>Loading...</Typography>
-        ) : toDoList.length === 0 ? (
-          <Typography>There are no tasks on this list.</Typography>
+        ) : error ? (
+          <Typography color="error">{error}</Typography>
+        ) : noActiveTasks ? (
+          <Typography>There are no active tasks on this list.</Typography>
         ) : relevantTasks.length === 0 ? (
           <>
             <Typography>
@@ -102,7 +75,7 @@ export default function ListSummary({ list }) {
             <Typography>
               There are{" "}
               <strong className="text-emphasized">
-                {toDoList.filter((elem) => !elem.done).length} active task(s)
+                {tasks.filter((elem) => !elem.done).length} active task(s)
               </strong>{" "}
               assigned to other people.
             </Typography>
@@ -113,8 +86,8 @@ export default function ListSummary({ list }) {
               <ToDoItem
                 key={task.id}
                 ToDoElem={task}
-                onToggle={handleToggle}
-                onRemove={handleRemove}
+                onToggle={toggleTask}
+                onRemove={removeTask}
                 listId={list.id}
                 compact
                 alwaysShowAssignee
