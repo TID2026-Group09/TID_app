@@ -84,7 +84,7 @@ export default function SharePopup({ list, todos, onRemoveAccess, onClose }) {
           <Typography>Currently shared with:</Typography>
           {members.length === 0 ? (
             <Typography>
-              The list has not been shared with anyone yet.
+              The list is not currently shared with anyone.
             </Typography>
           ) : (
             <ul className="list-reset layout-column">

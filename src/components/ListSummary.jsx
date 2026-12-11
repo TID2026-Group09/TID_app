@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Typography, Tooltip } from "@mui/material";
-import LandingPageItem from "./LandingPageItem.jsx";
+import ToDoItem from "./ToDoItem.jsx";
 import { UNASSIGNED } from "../constants/taskOptions.js";
 import {
   fetchToDos,
@@ -110,12 +110,14 @@ export default function ListSummary({ list }) {
         ) : (
           <ul className="list-reset layout-column">
             {visibleTasks.map((task) => (
-              <LandingPageItem
+              <ToDoItem
                 key={task.id}
                 ToDoElem={task}
                 onToggle={handleToggle}
                 onRemove={handleRemove}
                 listId={list.id}
+                compact
+                alwaysShowAssignee
               />
             ))}
           </ul>
