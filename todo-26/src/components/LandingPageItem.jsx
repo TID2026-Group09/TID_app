@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import WarningPopup from "./WarningPopup";
-import { Typography, IconButton, Chip } from "@mui/material";
+import DeleteTaskPopup from "./popups/DeleteTaskPopup.jsx";
+import { IconButton, Chip } from "@mui/material";
 import { isOverdue, formatDate } from "../utils/dateUtil.js";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
@@ -88,21 +88,8 @@ export default function LandingPageItem({
 
       {/* Show warning popup when delete button is clicked */}
       {showWarning && (
-        <WarningPopup
-          message={
-            <div className="layout-column">
-              <Typography>
-                Are you sure that you want to{" "}
-                <strong className="text-emphasized">
-                  permanently delete the "{ToDoElem.taskName}" task
-                </strong>
-                ?
-              </Typography>
-              <Typography>
-                Once deleted, the task cannot be restored.
-              </Typography>
-            </div>
-          }
+        <DeleteTaskPopup
+          taskName={ToDoElem.taskName}
           onConfirm={() => onRemove(ToDoElem.id)}
           onClose={() => setShowWarning(false)}
         />

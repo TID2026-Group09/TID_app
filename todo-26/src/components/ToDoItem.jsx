@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
-import WarningPopup from "./WarningPopup";
-import { Typography, IconButton, Chip } from "@mui/material";
+import DeleteTaskPopup from "./popups/DeleteTaskPopup.jsx";
+import { IconButton, Chip } from "@mui/material";
 import UserChip from "./UserChip";
 import { isOverdue, formatDate } from "../utils/dateUtil";
 import { getChipColor, shouldShowChip } from "../utils/chipUtils";
@@ -106,21 +106,8 @@ export default function ToDoItem({ ToDoElem, onToggle, onRemove }) {
 
       {/* Show warning popup when delete button is clicked */}
       {showWarning && (
-        <WarningPopup
-          message={
-            <div className="layout-column">
-              <Typography>
-                Are you sure that you want to{" "}
-                <strong className="text-emphasized">
-                  permanently delete the "{ToDoElem.taskName}" task
-                </strong>
-                ?
-              </Typography>
-              <Typography>
-                Once deleted, the task cannot be restored.
-              </Typography>
-            </div>
-          }
+        <DeleteTaskPopup
+          taskName={ToDoElem.taskName}
           onConfirm={() => onRemove(ToDoElem.id)}
           onClose={() => setShowWarning(false)}
         />

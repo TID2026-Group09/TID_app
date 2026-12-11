@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Typography, Tooltip } from "@mui/material";
 import LandingPageItem from "./LandingPageItem.jsx";
+import { UNASSIGNED } from "../constants/taskOptions.js";
 import {
   fetchToDos,
   setToDoDone,
@@ -28,7 +29,7 @@ export default function ListSummary({ list }) {
           (elem) =>
             elem.done == false &&
             (elem.assignee === getCurrentUser().get("username") ||
-              elem.assignee === "Unassigned"),
+              elem.assignee === UNASSIGNED),
         )
         .sort(prioritizeTasks)
     : [];

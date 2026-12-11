@@ -10,7 +10,7 @@ import {
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AddToDoForm from "./AddToDoForm.jsx";
 import ToDoItem from "./ToDoItem.jsx";
-import SharePopup from "./SharePopup.jsx";
+import SharePopup from "./popups/SharePopup.jsx";
 import {
   fetchToDos,
   createToDo,
@@ -24,7 +24,7 @@ import {
 } from "../utils/sortingUtil.js";
 import { leaveList } from "../services/listMemberService.js";
 import { getCurrentUser } from "../services/authService.js";
-import WarningPopup from "./WarningPopup.jsx";
+import WarningPopup from "./popups/WarningPopup.jsx";
 
 export default function ToDoList({ list }) {
   const navigate = useNavigate();
@@ -237,8 +237,7 @@ export default function ToDoList({ list }) {
                     {toDoList.filter((todo) => todo.done === false).length}{" "}
                     unfinished task(s){" "}
                   </strong>
-                  and will also be deleted for the people it has been shared
-                  with.
+                  and will be deleted for everyone with access to the list.
                 </Typography>
               </div>
             }
