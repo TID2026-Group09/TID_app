@@ -2,14 +2,20 @@ import { useState, useEffect } from "react";
 import { Typography } from "@mui/material";
 import TextForm from "../components/TextForm.jsx";
 import { fetchLists, createList } from "../services/toDoService.js";
+import { getSharedListIds } from "../services/listMemberService.js";
 import ListSummary from "../components/ListSummary.jsx";
 
 export default function LandingPage() {
   const [lists, setLists] = useState(null);
+  const [sharedListIds, setSharedListIds] = useState(new Set());
 
+  // Load lists and shared list IDs to check which lists are shared using one request
   useEffect(() => {
     async function load() {
-      setLists(await fetchLists());
+      const fetched = await fetchLists();
+      const shared = await getSharedListIds(fetched.map((l) => l.id));
+      setLists(fetched);
+      setSharedListIds(shared);
     }
     load();
   }, []);
@@ -57,7 +63,11 @@ export default function LandingPage() {
           <ul className="list-reset layout-column">
             {lists.map((list) => (
               <li key={list.id} className="surface">
-                <ListSummary key={list.id} list={list} />
+                <ListSummary
+                  key={list.id}
+                  list={list}
+                  isShared={sharedListIds?.has(list.id)}
+                />
               </li>
             ))}
           </ul>

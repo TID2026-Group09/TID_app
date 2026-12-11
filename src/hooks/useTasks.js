@@ -15,7 +15,7 @@ export function useTasks(list) {
   async function loadTasks() {
     setError(null);
     try {
-      setTasks(await fetchToDos(list));
+      setTasks(await fetchToDos(list.id));
     } catch (err) {
       setError("Could not load the tasks for this list.");
     }
@@ -30,7 +30,7 @@ export function useTasks(list) {
 
   // Used when adding a task
   async function addTask(newToDo) {
-    const created = await createToDo(newToDo, list);
+    const created = await createToDo(newToDo, list.id);
     setTasks((prev) => [...prev, created]);
   }
 

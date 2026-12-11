@@ -7,14 +7,8 @@ import { prioritizeTasks } from "../utils/sortingUtil.js";
 import { getCurrentUser } from "../services/authService.js";
 import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
 
-export default function ListSummary({ list }) {
+export default function ListSummary({ list, isShared }) {
   const { tasks, loading, error, toggleTask, removeTask } = useTasks(list);
-
-  // Shared if the list's ACL has more than one permission entry,
-  // i.e., at least one user besides the owner has access to it
-  // (permissionsById maps each user's ID to their permissions;
-  // ?. and ?? {} prevent errors if ACL is missing/undefined)
-  const isShared = Object.keys(list.getACL()?.permissionsById ?? {}).length > 1;
 
   // Filter and sort tasks to only have active tasks that are either
   // assigned to the current user or not assigned
@@ -49,10 +43,10 @@ export default function ListSummary({ list }) {
         to={`/lists/${list.id}`}
         className="text-link layout-row layout-between"
         aria-label={
-          isShared ? `${list.get("listName")} (Shared list)` : undefined
+          isShared ? `${list.listName} (Shared list)` : undefined
         }
       >
-        {list.get("listName")}
+        {list.listName}
         {isShared && (
           <Tooltip title="Shared list">
             <GroupOutlinedIcon aria-hidden="true" />

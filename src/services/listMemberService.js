@@ -2,10 +2,12 @@ import Parse from "./parse.js";
 
 const ListMember = Parse.Object.extend("ListMember");
 const ToDoItem = Parse.Object.extend("ToDoItem");
+const List = Parse.Object.extend("List");
 
 // Gives another existing user read and write access to a list and all its tasks
 // through ACL and creates a ListMember object to keep track of the sharing
-export async function shareList(list, username) {
+export async function shareList(listId, username) {
+  const list = await new Parse.Query(List).include("owner").get(listId);
   const user = await new Parse.Query(Parse.User)
     .equalTo("username", username)
     .first();
@@ -47,7 +49,8 @@ export async function shareList(list, username) {
 }
 
 // Removes a user's access to a list and all its tasks through ACL and deletes the ListMember row
-export async function removeUserFromList(list, memberId) {
+export async function removeUserFromList(listId, memberId) {
+  const list = await new Parse.Query(List).get(listId);
   // Verify that the member belongs to the list
   const member = await new Parse.Query(ListMember)
     .include("user")
@@ -86,9 +89,9 @@ export async function removeUserFromList(list, memberId) {
 }
 
 // Removes the current user's access to a list and all its tasks through ACL and deletes the ListMember row
-export async function leaveList(list) {
+export async function leaveList(listId) {
   const member = await new Parse.Query(ListMember)
-    .equalTo("list", list)
+    .equalTo("list", List.createWithoutData(listId))
     .equalTo("user", Parse.User.current())
     .first();
 
@@ -96,13 +99,14 @@ export async function leaveList(list) {
     throw new Error("You are not a member of this list.");
   }
 
-  await removeUserFromList(list, member.id);
+  await removeUserFromList(listId, member.id);
 }
 
+
 // Fetch a list of all users that have access to a list
-export async function getListMembers(list) {
+export async function getListMembers(listId) {
   const members = await new Parse.Query(ListMember)
-    .equalTo("list", list)
+    .equalTo("list", List.createWithoutData(listId))
     .include("user")
     .find();
 
@@ -111,4 +115,18 @@ export async function getListMembers(list) {
     userId: member.get("user").id,
     username: member.get("user").get("username"),
   }));
+}
+
+// Returns a Set with the ids of the given lists that have at least one member (i.e., is shared)
+export async function getSharedListIds(listIds) {
+  if (listIds.length === 0) return new Set();
+
+  const lists = listIds.map((id) => List.createWithoutData(id));
+  const rows = await new Parse.Query(ListMember)
+    .containedIn("list", lists)
+    .select("list")
+    .limit(1000)
+    .find();
+
+  return new Set(rows.map((row) => row.get("list").id));
 }

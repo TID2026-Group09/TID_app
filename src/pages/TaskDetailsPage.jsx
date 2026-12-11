@@ -65,7 +65,7 @@ export default function TaskDetailsPage() {
 
   // List of people that can be assigned to the task (owner and members)
   const assignableUsernames = [
-    list.get("owner").get("username"),
+    list.owner.username,
     ...members.map((member) => member.username),
   ];
 

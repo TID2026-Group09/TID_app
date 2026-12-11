@@ -33,20 +33,8 @@ export default function ToDoItem({
     });
   }
 
-  // Landing page: show the date if a due date exists (as before).
-  // List page: use shouldShowChip (as before).
-  const showDateChip = compact
-    ? Boolean(ToDoElem.dueDate)
-    : shouldShowChip(formatDate(ToDoElem));
-
   const showAssigneeChip =
     alwaysShowAssignee || shouldShowChip(ToDoElem.assignee);
-
-  // Red only for overdue tasks that are not done; neutral otherwise
-  const dateColor =
-    !ToDoElem.done && isOverdue(ToDoElem.dueDate, ToDoElem.dueTime)
-      ? "high"
-      : "neutral";
 
   return (
     <li>
@@ -91,8 +79,16 @@ export default function ToDoItem({
         className="layout-row-wrap layout-row-wrap--indented"
         onClick={openDetails}
       >
-        {showDateChip && (
-          <Chip label={formatDate(ToDoElem)} color={dateColor} />
+        {shouldShowChip(formatDate(ToDoElem)) && (
+          <Chip
+            label={formatDate(ToDoElem)}
+            // Red for overdue, incomplete tasks; neutral otherwise
+            color={
+              !ToDoElem.done && isOverdue(ToDoElem.dueDate, ToDoElem.dueTime)
+                ? "high"
+                : "neutral"
+            }
+          />
         )}
 
         {!compact && shouldShowChip(ToDoElem.priority) && (

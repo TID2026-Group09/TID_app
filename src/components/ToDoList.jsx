@@ -30,20 +30,20 @@ export default function ToDoList({ list }) {
 
   const prioritizedTasks = [...tasks].sort(prioritizeTasks);
 
-  async function handleDeleteList(list) {
-    await deleteList(list);
+  async function handleDeleteList() {
+    await deleteList(list.id);
     navigate("/");
   }
 
   // Passed to WarningPopup as a prop and used to leave a list
   async function handleLeaveList() {
-    await leaveList(list);
+    await leaveList(list.id);
     navigate("/");
   }
 
   return (
     <div>
-      <Typography variant="h1">{list.get("listName")}</Typography>
+      <Typography variant="h1">{list.listName}</Typography>
       <div className="layout-column">
         <div className="surface">
           <Typography variant="h2">Add New Task</Typography>

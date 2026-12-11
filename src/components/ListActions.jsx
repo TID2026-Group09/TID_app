@@ -10,7 +10,7 @@ export default function ListActions({ list, toDoList, handleDeleteList, handleLe
   const [deleteListPopup, setDeleteListPopup] = useState(false);
 
   const isOwner =
-      list.get("owner").get("username") === getCurrentUser().get("username");
+      list.owner.username === getCurrentUser().get("username");
 
   return (
     <>
@@ -54,7 +54,7 @@ export default function ListActions({ list, toDoList, handleDeleteList, handleLe
               <Typography>
                 Are you sure you want to{" "}
                 <strong className="text-emphasized">
-                  leave the "{list.get("listName")}" list
+                  leave the "{list.listName}" list
                 </strong>
                 ?
               </Typography>
@@ -86,7 +86,7 @@ export default function ListActions({ list, toDoList, handleDeleteList, handleLe
               <Typography>
                 Are you sure you want to{" "}
                 <strong className="text-emphasized">
-                  delete the "{list.get("listName")}" list
+                  delete the "{list.listName}" list
                 </strong>
                 ?
               </Typography>
@@ -100,7 +100,7 @@ export default function ListActions({ list, toDoList, handleDeleteList, handleLe
               </Typography>
             </div>
           }
-          onConfirm={() => handleDeleteList(list)}
+          onConfirm={handleDeleteList}
           onClose={() => setDeleteListPopup(false)}
         />
       )}
