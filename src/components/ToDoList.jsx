@@ -74,7 +74,6 @@ export default function ToDoList({ list }) {
   // Passed to WarningPopup as a prop and used to leave a list
   async function handleLeaveList() {
     await leaveList(list);
-    setLeavePopup(false);
     navigate("/");
   }
 
