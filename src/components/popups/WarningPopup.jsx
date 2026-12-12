@@ -1,4 +1,5 @@
-import { Button } from "@mui/material";
+import { Button, DialogActions } from "@mui/material";
+
 import Popup from "./Popup.jsx";
 
 export default function WarningPopup({ message, onConfirm, onClose }) {
@@ -15,21 +16,17 @@ export default function WarningPopup({ message, onConfirm, onClose }) {
       role="alertdialog"
       describedBy="warning-message"
     >
-      <div className="layout-column">
-        <div className="popup-message" id="warning-message">
-          {message}
-        </div>
+      <div id="warning-message">{message}</div>
 
-        <div className="layout-row layout-equal-children">
-          <Button variant="contained" onClick={onClose} autoFocus>
-            Cancel
-          </Button>
+      <DialogActions>
+        <Button variant="contained" onClick={onClose} autoFocus>
+          Cancel
+        </Button>
 
-          <Button variant="soft" color="danger" onClick={handleConfirm}>
-            Confirm
-          </Button>
-        </div>
-      </div>
+        <Button variant="soft" color="danger" onClick={handleConfirm}>
+          Confirm
+        </Button>
+      </DialogActions>
     </Popup>
   );
 }

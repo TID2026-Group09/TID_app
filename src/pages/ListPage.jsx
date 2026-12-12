@@ -1,9 +1,11 @@
-import { useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+
+import { ArrowBackOutlined } from "@mui/icons-material";
 import { Typography } from "@mui/material";
+
 import ToDoList from "../components/ToDoList.jsx";
 import { fetchListById } from "../services/toDoService.js";
-import { ArrowBackOutlined } from "@mui/icons-material";
 
 export default function ListPage() {
   const { listId } = useParams();

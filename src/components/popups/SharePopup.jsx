@@ -1,16 +1,18 @@
-import { Typography, Button } from "@mui/material";
-import {
-  shareList,
-  getListMembers,
-  removeUserFromList,
-} from "../../services/listMemberService.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import UserIconName from "../UserIconName.jsx";
-import TextForm from "../TextForm.jsx";
-import WarningPopup from "./WarningPopup.jsx";
-import Popup from "./Popup.jsx";
+
+import { Button, Typography } from "@mui/material";
+
 import { getCurrentUser } from "../../services/authService.js";
+import {
+  getListMembers,
+  removeUserFromList,
+  shareList,
+} from "../../services/listMemberService.js";
+import TextForm from "../TextForm.jsx";
+import UserIconName from "../UserIconName.jsx";
+import Popup from "./Popup.jsx";
+import WarningPopup from "./WarningPopup.jsx";
 
 export default function SharePopup({ list, todos, onRemoveAccess, onClose }) {
   const navigate = useNavigate();
@@ -64,45 +66,41 @@ export default function SharePopup({ list, todos, onRemoveAccess, onClose }) {
   return (
     <>
       <Popup title="List Sharing" onClose={onClose} describedBy="popup-message">
-        <div className="layout-column">
-          <Typography id="popup-message">
-            Manage who has access to this list and share it with other users.
-          </Typography>
+        <Typography id="popup-message">
+          Manage who has access to this list and share it with other users.
+        </Typography>
 
-          <TextForm
-            onButtonClick={handleShare}
-            buttonText="Share"
-            label={"Username"}
-            placeholder="Enter a username..."
-            tooltipText="Enter the username of the user you want to share this list with"
-          />
-          {error && <Typography color="error">{error}</Typography>}
-          <Typography>Owner:</Typography>
-          <UserIconName username={list.owner.username} />
-          <Typography>Currently shared with:</Typography>
-          {members.length === 0 ? (
-            <Typography>
-              The list is not currently shared with anyone.
-            </Typography>
-          ) : (
-            <ul className="list-reset layout-column">
-              {members.map((member) => (
-                <li className="layout-row layout-between" key={member.memberId}>
-                  <UserIconName user={member} />
-                  <Button
-                    variant="outlined"
-                    color="danger"
-                    size="small"
-                    onClick={() => setMemberToRemove(member)}
-                    aria-label={`Remove ${member.username} from list`}
-                  >
-                    Remove
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+        <TextForm
+          onButtonClick={handleShare}
+          buttonText="Share"
+          label={"Username"}
+          placeholder="Enter a username..."
+          tooltipText="Enter the username of the user you want to share this list with"
+        />
+        {error && <Typography color="error">{error}</Typography>}
+        <Typography>Owner:</Typography>
+        <UserIconName username={list.owner.username} />
+        <Typography>Currently shared with:</Typography>
+        {members.length === 0 ? (
+          <Typography>The list is not currently shared with anyone.</Typography>
+        ) : (
+          <ul className="list-reset layout-column">
+            {members.map((member) => (
+              <li className="layout-row layout-between" key={member.memberId}>
+                <UserIconName user={member} />
+                <Button
+                  variant="outlined"
+                  color="danger"
+                  size="small"
+                  onClick={() => setMemberToRemove(member)}
+                  aria-label={`Remove ${member.username} from list`}
+                >
+                  Remove
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
       </Popup>
 
       {/* One warning popup, for the member that was clicked */}

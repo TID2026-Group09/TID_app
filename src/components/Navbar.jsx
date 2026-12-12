@@ -1,8 +1,10 @@
-import { useNavigate, useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+
 import { Button } from "@mui/material";
 import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
-import UserIconName from "./UserIconName";
+
+import UserIconName from "./UserIconName.jsx";
 
 export default function Navbar({
   user,

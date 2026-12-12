@@ -1,16 +1,23 @@
 import { useState } from "react";
-import { getCurrentUser } from "../services/authService.js";
+
 import { Button, Typography } from "@mui/material";
+
+import { getCurrentUser } from "../services/authService.js";
 import SharePopup from "./popups/SharePopup.jsx";
 import WarningPopup from "./popups/WarningPopup.jsx";
 
-export default function ListActions({ list, toDoList, handleDeleteList, handleLeaveList, handleRemoveAccess }) {
+export default function ListActions({
+  list,
+  toDoList,
+  handleDeleteList,
+  handleLeaveList,
+  handleRemoveAccess,
+}) {
   const [showSharing, setShowSharing] = useState(false);
   const [leavePopup, setLeavePopup] = useState(false);
   const [deleteListPopup, setDeleteListPopup] = useState(false);
 
-  const isOwner =
-      list.owner.username === getCurrentUser().get("username");
+  const isOwner = list.owner.username === getCurrentUser().get("username");
 
   return (
     <>

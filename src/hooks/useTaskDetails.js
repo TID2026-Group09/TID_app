@@ -1,10 +1,8 @@
 // hooks/useTaskDetails.js
 import { useEffect, useState } from "react";
-import {
-  fetchToDoById,
-  fetchListById,
-} from "../services/toDoService.js";
+
 import { getListMembers } from "../services/listMemberService.js";
+import { fetchListById, fetchToDoById } from "../services/toDoService.js";
 
 // Loads a task with its list and members, and holds the editable form values
 export function useTaskDetails(listId, todoId) {
@@ -52,7 +50,9 @@ export function useTaskDetails(listId, todoId) {
         setNote(todo.note ?? "");
       } catch (err) {
         if (!cancelled)
-          setLoadError("This task is not found, or you do not have access to it.");
+          setLoadError(
+            "This task is not found, or you do not have access to it.",
+          );
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -70,7 +70,15 @@ export function useTaskDetails(listId, todoId) {
     list,
     members,
     originalDueDate,
-    values: { taskName, dueDate, dueTime, priority, difficulty, assignee, note },
+    values: {
+      taskName,
+      dueDate,
+      dueTime,
+      priority,
+      difficulty,
+      assignee,
+      note,
+    },
     setters: {
       setTaskName,
       setDueDate,

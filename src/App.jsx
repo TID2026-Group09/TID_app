@@ -1,12 +1,14 @@
-import "./App.css";
-import AuthPage from "./pages/AuthPage.jsx";
-import ListPage from "./pages/ListPage.jsx";
-import { getCurrentUser, logOut } from "./services/authService.js";
-import LandingPage from "./pages/LandingPage.jsx";
-import TaskDetailsPage from "./pages/TaskDetailsPage.jsx";
 import { useState } from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+
 import Navbar from "./components/Navbar.jsx";
+import AuthPage from "./pages/AuthPage.jsx";
+import LandingPage from "./pages/LandingPage.jsx";
+import ListPage from "./pages/ListPage.jsx";
+import TaskDetailsPage from "./pages/TaskDetailsPage.jsx";
+import { getCurrentUser, logOut } from "./services/authService.js";
+
+import "./App.css";
 
 function App() {
   const [user, setUser] = useState(getCurrentUser());

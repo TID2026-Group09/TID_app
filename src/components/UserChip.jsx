@@ -1,6 +1,7 @@
 import { Chip, Typography } from "@mui/material";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import NoAccountsOutlinedIcon from "@mui/icons-material/NoAccountsOutlined";
+
 import { UNASSIGNED } from "../constants/taskOptions.js";
 
 export default function UserChip({ user, username }) {

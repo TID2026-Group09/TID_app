@@ -81,7 +81,6 @@
 /* Children pushed to opposite ends */
 .layout-between {
   justify-content: space-between;
-  align-items: center;
 }
 
 /***** TEXT *****/
@@ -128,7 +127,7 @@
   background-color: var(--mui-palette-primary-main);
   padding: calc(var(--mui-spacing) * 2);
   color: var(--mui-palette-primary-contrastText);
-  height: 56px;
+  height: calc(var(--mui-spacing) * 14);
 }
 
 .navbar h2 {
@@ -143,29 +142,4 @@
 
 .navbar > :last-child {
   justify-self: end;
-}
-
-/***** POPUPS (WARNING AND SHARING) ******/
-
-.popup {
-  position: relative;
-  background-color: var(--mui-palette-background-paper);
-  border-radius: var(--mui-shape-borderRadius);
-  padding: calc(var(--mui-spacing) * 6);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  max-width: 400px;
-}
-
-.popup h2 {
-  padding-right: calc(var(--mui-spacing) * 5);
-}
-
-.popup .close-popup-button {
-  position: absolute;
-  top: calc(var(--mui-spacing) * 3);
-  right: calc(var(--mui-spacing) * 3);
-}
-
-.popup-message {
-  margin-bottom: calc(var(--mui-spacing) * 2);
 }

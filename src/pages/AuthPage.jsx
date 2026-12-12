@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { signUp, logIn } from "../services/authService";
+
 import { Typography } from "@mui/material";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
+
+import { logIn, signUp } from "../services/authService.js";
 
 export default function AuthPage({ onAuthenticated }) {
   const [username, setUsername] = useState("");
