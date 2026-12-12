@@ -25,7 +25,7 @@ export function useTasks(list) {
 
   useEffect(() => {
     loadTasks();
-    const interval = setInterval(loadTasks, 5000);
+    const interval = setInterval(loadTasks, 10000);
     return () => clearInterval(interval);
   }, [list.id]);
 

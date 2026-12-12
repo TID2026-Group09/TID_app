@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The app aims to support people with physical and/or mental challenges, as well as those who support them in their daily lives (e.g., family members and partners), by helping them keep track of, prioritize, and coordinate tasks.
+ToDoRo aims to support people with physical and/or mental challenges, as well as those who support them in their daily lives (e.g., family members and partners), by helping them keep track of, prioritize, and coordinate tasks. The name is inspired by the Danish word “ro” (calm) as well as the word “hero”, because the app provides a calm space in an everyday life that can sometimes seem chaotic and unpredictable and may require coordination with loved ones who sometimes provide significant support. 
 
 ## Platform
 
