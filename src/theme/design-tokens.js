@@ -27,7 +27,6 @@ const primitives = {
   neutral: {
     0: "#FFFFFF",
     50: "#F7F8F6",
-    200: "#E4E7E5",
     500: "#6B7573",
     900: "#202B29",
   },

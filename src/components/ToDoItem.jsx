@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { useNavigate, useParams, useLocation } from "react-router-dom";
-import DeleteTaskPopup from "./popups/DeleteTaskPopup.jsx";
-import { IconButton, Chip } from "@mui/material";
-import UserChip from "./UserChip";
-import { isOverdue, formatDate } from "../utils/dateUtil";
-import { getChipColor, shouldShowChip } from "../utils/chipUtils";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+
+import { Chip, IconButton } from "@mui/material";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import StickyNote2OutlinedIcon from "@mui/icons-material/StickyNote2Outlined";
+
+import { getChipColor, shouldShowChip } from "../utils/chipUtils.js";
+import { formatDate, isOverdue } from "../utils/dateUtil.js";
+import DeleteTaskPopup from "./popups/DeleteTaskPopup.jsx";
+import UserChip from "./UserChip.jsx";
 
 export default function ToDoItem({
   ToDoElem,

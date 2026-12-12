@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
-import { Typography, Tooltip } from "@mui/material";
-import ToDoItem from "./ToDoItem.jsx";
+
+import { Tooltip, Typography } from "@mui/material";
+import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
+
 import { UNASSIGNED } from "../constants/taskOptions.js";
 import { useTasks } from "../hooks/useTasks.js";
-import { prioritizeTasks } from "../utils/sortingUtil.js";
 import { getCurrentUser } from "../services/authService.js";
-import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
+import { prioritizeTasks } from "../utils/sortingUtil.js";
+import ToDoItem from "./ToDoItem.jsx";
 
 export default function ListSummary({ list, isShared }) {
   const { tasks, loading, error, toggleTask, removeTask } = useTasks(list);
@@ -42,9 +44,7 @@ export default function ListSummary({ list, isShared }) {
         component={Link}
         to={`/lists/${list.id}`}
         className="text-link layout-row layout-between"
-        aria-label={
-          isShared ? `${list.listName} (Shared list)` : undefined
-        }
+        aria-label={isShared ? `${list.listName} (Shared list)` : undefined}
       >
         {list.listName}
         {isShared && (

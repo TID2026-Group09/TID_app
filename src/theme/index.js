@@ -1,5 +1,6 @@
 import { createTheme } from "@mui/material/styles";
-import { shape, spacingStep, palette, typography } from "./design-tokens.js";
+
+import { palette, shape, spacingStep, typography } from "./design-tokens.js";
 import { components } from "./mui-overrides/index.js";
 
 export const theme = createTheme({

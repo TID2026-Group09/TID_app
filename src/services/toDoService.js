@@ -41,11 +41,6 @@ function toPlainList(list) {
   };
 }
 
-// For when the whole list isn't needed
-export function createDummyListWithId(listId) {
-  return List.createWithoutData(listId);
-}
-
 // Creates a new list for the current user
 export async function createList(title) {
   const currentUser = Parse.User.current();

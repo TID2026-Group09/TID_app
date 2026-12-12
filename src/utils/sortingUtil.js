@@ -1,5 +1,5 @@
-import { convertToDateObject } from "./dateUtil";
-import { PRIORITY_RANK, DIFFICULTY_RANK } from "../constants/taskOptions.js";
+import { DIFFICULTY_RANK, PRIORITY_RANK } from "../constants/taskOptions.js";
+import { convertToDateObject } from "./dateUtil.js";
 
 const rank = (map, value) => map[value] ?? 3; // anything else (e.g., "No difficulty") = 3
 

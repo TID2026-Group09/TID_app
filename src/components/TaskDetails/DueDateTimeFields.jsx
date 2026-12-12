@@ -1,9 +1,10 @@
 import dayjs from "dayjs";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import { TimePicker } from "@mui/x-date-pickers/TimePicker";
+import "dayjs/locale/da";
+
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import "dayjs/locale/da";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 
 export default function DueDateTimeFields({
   dueDate, // "YYYY-MM-DD" or ""
@@ -27,8 +28,6 @@ export default function DueDateTimeFields({
       <div className="layout-row layout-equal-children">
         <DatePicker
           label="Due Date"
-          // Can be left out when setting adapterLocale="da".
-          // However, keep, if we want "-" instead of "." as separators.
           format="DD-MM-YYYY"
           displayWeekNumber
           minDate={dayjs().startOf("day")}

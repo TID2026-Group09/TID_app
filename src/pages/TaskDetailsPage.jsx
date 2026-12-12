@@ -1,21 +1,20 @@
 import { useState } from "react";
-import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
-import {
-  updateToDo,
-  deleteToDo,
-} from "../services/toDoService.js";
-import { useTaskDetails } from "../hooks/useTaskDetails.js";
-import {
-  PRIORITY_OPTIONS,
-  DIFFICULTY_OPTIONS,
-} from "../constants/taskOptions.js";
-import { validateTask } from "../utils/taskValidationUtil.js";
-import DeleteTaskPopup from "../components/popups/DeleteTaskPopup.jsx";
-import LevelSelect from "../components/TaskDetails/LevelSelect.jsx";
-import DueDateTimeFields from "../components/TaskDetails/DueDateTimeFields.jsx";
-import AssigneeSelect from "../components/TaskDetails/AssigneeSelect.jsx";
-import { TextField, Typography, Button } from "@mui/material";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+
 import { ArrowBackOutlined } from "@mui/icons-material";
+import { Button, TextField, Typography } from "@mui/material";
+
+import DeleteTaskPopup from "../components/popups/DeleteTaskPopup.jsx";
+import AssigneeSelect from "../components/TaskDetails/AssigneeSelect.jsx";
+import DueDateTimeFields from "../components/TaskDetails/DueDateTimeFields.jsx";
+import LevelSelect from "../components/TaskDetails/LevelSelect.jsx";
+import {
+  DIFFICULTY_OPTIONS,
+  PRIORITY_OPTIONS,
+} from "../constants/taskOptions.js";
+import { useTaskDetails } from "../hooks/useTaskDetails.js";
+import { deleteToDo, updateToDo } from "../services/toDoService.js";
+import { validateTask } from "../utils/taskValidationUtil.js";
 
 export default function TaskDetailsPage() {
   const navigate = useNavigate();

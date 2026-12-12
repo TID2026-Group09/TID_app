@@ -1,9 +1,11 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+
 import { Typography } from "@mui/material";
-import TextForm from "../components/TextForm.jsx";
-import { fetchLists, createList } from "../services/toDoService.js";
-import { getSharedListIds } from "../services/listMemberService.js";
+
 import ListSummary from "../components/ListSummary.jsx";
+import TextForm from "../components/TextForm.jsx";
+import { getSharedListIds } from "../services/listMemberService.js";
+import { createList, fetchLists } from "../services/toDoService.js";
 
 export default function LandingPage() {
   const [lists, setLists] = useState(null);

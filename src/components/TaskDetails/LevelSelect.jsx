@@ -1,4 +1,5 @@
-import { TextField, MenuItem, Chip } from "@mui/material";
+import { Chip, MenuItem, TextField } from "@mui/material";
+
 import { getChipColor } from "../../utils/chipUtils.js";
 
 export default function LevelSelect({ label, value, onChange, options }) {

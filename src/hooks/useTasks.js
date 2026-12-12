@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+
 import {
-  fetchToDos,
   createToDo,
-  setToDoDone,
   deleteToDo,
+  fetchToDos,
+  setToDoDone,
 } from "../services/toDoService.js";
 
 export function useTasks(list) {
@@ -24,8 +25,8 @@ export function useTasks(list) {
 
   useEffect(() => {
     loadTasks();
-    //const interval = setInterval(loadTasks, 5000);
-    //return () => clearInterval(interval);
+    const interval = setInterval(loadTasks, 5000);
+    return () => clearInterval(interval);
   }, [list.id]);
 
   // Used when adding a task

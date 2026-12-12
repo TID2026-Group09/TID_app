@@ -1,13 +1,15 @@
-import { typographyTheme } from "./typography.js";
+import { accordionTheme } from "./accordion.js";
 import { buttonTheme } from "./button.js";
 import { chipTheme } from "./chip.js";
+import { dialogTheme } from "./dialog.js";
 import { inputTheme } from "./input.js";
-import { accordionTheme } from "./accordion.js";
+import { typographyTheme } from "./typography.js";
 
 export const components = {
-  ...typographyTheme,
+  ...accordionTheme,
   ...buttonTheme,
   ...chipTheme,
+  ...dialogTheme,
   ...inputTheme,
-  ...accordionTheme,
+  ...typographyTheme,
 };

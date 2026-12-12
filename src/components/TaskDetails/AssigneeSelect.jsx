@@ -1,6 +1,7 @@
-import { TextField, MenuItem } from "@mui/material";
-import UserChip from "../UserChip.jsx";
+import { MenuItem, TextField } from "@mui/material";
+
 import { UNASSIGNED } from "../../constants/taskOptions.js";
+import UserChip from "../UserChip.jsx";
 
 export default function AssigneeSelect({
   label = "Assigned to",

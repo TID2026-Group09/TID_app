@@ -1,22 +1,24 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import {
-  Typography,
   Accordion,
-  AccordionSummary,
   AccordionDetails,
+  AccordionSummary,
+  Typography,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import AddToDoForm from "./AddToDoForm.jsx";
-import ToDoItem from "./ToDoItem.jsx";
-import ListActions from "./ListActions.jsx";
-import { deleteList } from "../services/toDoService.js";
+
 import { useTasks } from "../hooks/useTasks.js";
+import { leaveList } from "../services/listMemberService.js";
+import { deleteList } from "../services/toDoService.js";
 import {
   prioritizeTasks,
   sortDoneDateDescending,
 } from "../utils/sortingUtil.js";
-import { leaveList } from "../services/listMemberService.js";
+import AddToDoForm from "./AddToDoForm.jsx";
+import ListActions from "./ListActions.jsx";
+import ToDoItem from "./ToDoItem.jsx";
 
 export default function ToDoList({ list }) {
   const navigate = useNavigate();
