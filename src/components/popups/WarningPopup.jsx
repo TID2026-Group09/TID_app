@@ -20,7 +20,6 @@ export default function WarningPopup({ message, onConfirm, onClose }) {
 
       <DialogActions>
         <Button variant="contained" onClick={onClose}>
-          {/* <Button variant="contained" onClick={onClose} autoFocus> */}
           Cancel
         </Button>
 
