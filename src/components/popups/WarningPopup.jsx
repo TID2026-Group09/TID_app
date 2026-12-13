@@ -19,7 +19,7 @@ export default function WarningPopup({ message, onConfirm, onClose }) {
       <div id="warning-message">{message}</div>
 
       <DialogActions>
-        <Button variant="contained" onClick={onClose} autoFocus>
+        <Button variant="contained" onClick={onClose}>
           Cancel
         </Button>
 

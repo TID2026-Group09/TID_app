@@ -10,6 +10,10 @@ export default function Popup({
 }) {
   return (
     <Dialog open onClose={onClose} role={role} aria-describedby={describedBy}>
+      <DialogTitle>{title}</DialogTitle>
+
+      {children}
+
       <IconButton
         onClick={onClose}
         aria-label="Close popup"
@@ -17,10 +21,6 @@ export default function Popup({
       >
         <CloseOutlinedIcon />
       </IconButton>
-
-      <DialogTitle>{title}</DialogTitle>
-
-      {children}
     </Dialog>
   );
 }
